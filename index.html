@@ -399,6 +399,24 @@ section .grp>.chip,section .grp>.warn{margin:10px 12px}
 header{position:fixed!important;top:0;left:0;right:0;z-index:50}
 body{padding-top:var(--hh,76px)}
 html{scroll-padding-top:calc(var(--hh,76px) + 14px)}
+/* ===== Pop colors ===== */
+.q{position:relative;box-shadow:inset 5px 0 0 var(--ac)}
+.q.k{box-shadow:inset 5px 0 0 var(--ac)}
+.ql{font-size:15.5px;font-weight:600;line-height:1.5}
+.ql b{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--ac);color:var(--on,#fff);font-weight:700;font-size:13px;margin-right:9px;vertical-align:1px;box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 45%,transparent)}
+.ql b:empty{display:none}
+.pills button{border-width:1.5px;font-weight:600}
+.pills button.on{box-shadow:0 6px 18px color-mix(in srgb,var(--ac) 60%,transparent),0 0 0 3px color-mix(in srgb,var(--ac) 28%,transparent)}
+:root:not([data-theme="light"]) .q{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 24%,#10161c),color-mix(in srgb,var(--ac) 14%,#10161c));border:1px solid color-mix(in srgb,var(--ac) 55%,#10161c)}
+:root:not([data-theme="light"]) .ql{color:#fff}
+:root:not([data-theme="light"]) .pills button{border-color:color-mix(in srgb,var(--ac) 65%,#10161c);color:#fff}
+:root[data-theme="light"] .q{background:color-mix(in srgb,var(--ac) 16%,#fff);border:1px solid color-mix(in srgb,var(--ac) 55%,#fff)}
+:root[data-theme="light"] .ql{color:#0c1a20}
+:root[data-theme="light"] .ql b{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+:root[data-theme="light"] .pills button{border-color:color-mix(in srgb,var(--ac) 75%,#fff);background:#fff}
+:root[data-theme="light"] .pills button:hover{background:color-mix(in srgb,var(--ac) 22%,#fff)}
+:root[data-theme="light"] input,:root[data-theme="light"] textarea{border-color:color-mix(in srgb,var(--ac,#00B8F0) 70%,#fff)}
+:root[data-theme="light"] section{border-color:color-mix(in srgb,var(--ac,#00B8F0) 60%,#fff)}
 </style></head>
 <body>
 <header><div class="hl"><button type="button" class="lg" id="lg" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/><path d="M3.5 12.5h4l1.6-3 2.4 6 1.8-3h7.2"/></svg></button><div class="ht"><h1>NUYU Health Client Intake V2</h1><div class="c" id="miss" title="Go to missed question" style="cursor:pointer"><span id="cnt">0 of 0 answered</span></div></div></div>
