@@ -528,8 +528,7 @@ P('g2','Is there anything big going on in your life right now? A loss, a lot of 
 A('g3','Client\'s words',{show:()=>a.g2==='Yes',opt:1})]},
 {id:'H',n:'SECTION H',h:'Goals & program preference',it:[
 P('h1','Would you like workouts and nutrition together, or would you rather start with just the food and daily habits?',['Workouts and nutrition','Food and habits only']),
-A('h2','What are you hoping for out of this?'),
-A('h3','What\'s the real reason underneath that? (client\'s own words)')]},
+A('h2','What is your overall goal?')]},
 {id:'I',n:'SECTION I',h:'Close',it:[
 P('i1','Has your doctor seen your full medication and supplement list, and are they up to date on the things we talked about today?',YNN),
 M('i4','Preferred communication channel (select one or more)',['NUYU app chat','Email','Text','Phone call']),
@@ -588,7 +587,7 @@ const rows=[
 ['Floor Access',L('d1')],
 ['Equipment Access',j(L('e1')&&'Home: '+L('e1'),L('e2')&&'Usable: '+L('e2'),a.e3&&'Gym: '+a.e3+(a.e4?' (comfortable: '+a.e4+')':''),a.e5&&'Safe walk: '+a.e5,a.e6&&a.e6+' days/week',a.e7&&a.e7+' min')],
 ['Cooking Situation',j(L('f1')&&'Food: '+L('f1'),L('f2')&&'Chewing/swallowing: '+L('f2'),L('f3')&&'Cooks: '+L('f3'),L('f4')&&'Time: '+L('f4'),L('f5')&&'For others: '+L('f5'),L('f6'))],
-['Goals',j(L('h1'),L('h2'),L('h3')&&'Why: '+L('h3'))],
+['Goals',j(L('h1'),L('h2'))],
 ['Doctor Follow-ups Given',j(L('i2'),L('i1')&&'Doctor has seen list: '+L('i1'),a.i3&&'Said aloud to the client')],
 ['Question Notes',Object.keys(a).filter(k=>k.endsWith('_n')&&a[k]).map(k=>{const i=els.find(x=>x.id===k.slice(0,-2));const q=i?(typeof i.q==='function'?i.q():i.q):k;return q.slice(0,60)+': '+a[k]}).join('\n')]];
 document.getElementById('sum').innerHTML=rows.map((r,n)=>'<div class="sc"><b>'+r[0]+'</b><div class="sr"><span>'+(r[1]?r[1].replace(/[&<]/g,c=>c=='&'?'&amp;':'&lt;'):'--')+'</span><button type="button" class="cb" data-n="'+n+'" title="Copy" aria-label="Copy '+r[0]+'">'+CI+'</button></div></div>').join('');window._rows=rows}
