@@ -400,19 +400,19 @@ header{position:fixed!important;top:0;left:0;right:0;z-index:50}
 body{padding-top:var(--hh,76px)}
 html{scroll-padding-top:calc(var(--hh,76px) + 14px)}
 /* ===== Pop colors ===== */
-.q{position:relative;box-shadow:inset 5px 0 0 var(--ac)}
-.q.k{box-shadow:inset 5px 0 0 var(--ac)}
+.q,.q.k{box-shadow:none}
 .ql{font-size:15.5px;font-weight:600;line-height:1.5}
-.ql b{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--ac);color:var(--on,#fff);font-weight:700;font-size:13px;margin-right:9px;vertical-align:1px;box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 45%,transparent)}
+.ql b{background:none;box-shadow:none;min-width:0;height:auto;padding:0;margin-right:6px;font-weight:700}
 .ql b:empty{display:none}
 .pills button{border-width:1.5px;font-weight:600}
 .pills button.on{box-shadow:0 6px 18px color-mix(in srgb,var(--ac) 60%,transparent),0 0 0 3px color-mix(in srgb,var(--ac) 28%,transparent)}
 :root:not([data-theme="light"]) .q{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 24%,#10161c),color-mix(in srgb,var(--ac) 14%,#10161c));border:1px solid color-mix(in srgb,var(--ac) 55%,#10161c)}
 :root:not([data-theme="light"]) .ql{color:#fff}
+:root:not([data-theme="light"]) .ql b{color:color-mix(in srgb,var(--ac) 60%,#fff)}
 :root:not([data-theme="light"]) .pills button{border-color:color-mix(in srgb,var(--ac) 65%,#10161c);color:#fff}
 :root[data-theme="light"] .q{background:color-mix(in srgb,var(--ac) 16%,#fff);border:1px solid color-mix(in srgb,var(--ac) 55%,#fff)}
 :root[data-theme="light"] .ql{color:#0c1a20}
-:root[data-theme="light"] .ql b{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+:root[data-theme="light"] .ql b{color:color-mix(in srgb,var(--ac) 82%,#000)}
 :root[data-theme="light"] .pills button{border-color:color-mix(in srgb,var(--ac) 75%,#fff);background:#fff}
 :root[data-theme="light"] .pills button:hover{background:color-mix(in srgb,var(--ac) 22%,#fff)}
 :root[data-theme="light"] input,:root[data-theme="light"] textarea{border-color:color-mix(in srgb,var(--ac,#00B8F0) 70%,#fff)}
