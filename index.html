@@ -573,11 +573,9 @@ A('b28','Follow-up in the client\'s own words',{show:()=>a.b27&&a.b27!=='No'}),
 A('b29','Other symptoms the client mentioned during the call',{opt:1})]},
 {id:'C',n:'SECTION C',h:'Medications & supplements',it:[
 {t:'w',show:()=>true,q:'"I need to know what you\'re taking so your coach has the full picture. I won\'t be advising you on any of it."'},
-A('c1','What do you take day to day? Prescriptions, vitamins, supplements, anything over the counter.'),
-{t:'w',show:()=>true,q:'Spell names back. If they sent a photo or list ahead, read it back and ask "is that still right?" instead of asking from scratch.'},
-P('c3','Are you taking any weight-loss medication right now? Ask by brand: Ozempic, Wegovy, Mounjaro, Zepbound, or anything similar, from any source.',YN),
-{t:'w',show:()=>true,q:'Yes or No. If they already said it in the first question, mark Yes and do not ask.'},
-T('c4','Which one, and since when?',{show:()=>a.c3==='Yes'})]},
+A('c1','What medications are you on? Record each one and spell it back to confirm.'),
+A('c2','What else do you take? Vitamins, supplements, or anything from the drugstore. Record and spell back.'),
+P('c3','Are you taking any weight-loss medication right now? Ask by brand: Ozempic, Wegovy, Mounjaro, Zepbound, or anything similar, from any source.',YN,{sub:'Which one and since when?'})]},
 {id:'D',n:'SECTION D',h:'Physical capacity',it:[
 P('d1','Can you get down onto the floor and back up on your own? (Hesitation is not a yes.)',['Yes','No','Only with help','Not sure']),
 P('d2','Can you climb a flight of stairs without stopping to rest?',YNN),
@@ -636,12 +634,12 @@ else if(i.t==='w'){d.className='warn';d.textContent=i.q}
 else if(i.t==='x'){d.className='mq';i.mq=d}
 else if(i.t==='k'){d.className='q k';const lb=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.onchange=()=>{a[i.id]=cb.checked?'Yes':undefined;ref()};const sp=document.createElement('span');sp.textContent=i.q;lb.append(cb,sp);d.appendChild(lb);i.cb=cb}
 else{d.className='q';const l=document.createElement('div');l.className='ql';l.innerHTML='<b></b><span></span>';d.appendChild(l);i.l=l;
-if(i.t==='p'||i.t==='m'){const w=document.createElement('div');w.className='pills';i.o.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>{if(i.rg){let r=a[i.id]?String(a[i.id]).split('-'):[];if(r.includes(o))r=r.filter(x=>x!==o);else r=r.length>=2?[o]:[...r,o];r.sort((x,y)=>i.o.indexOf(x)-i.o.indexOf(y));a[i.id]=r.length?r.join('-'):undefined}else if(i.t==='p')a[i.id]=a[i.id]===o?undefined:o;else{const r=a[i.id]||[];a[i.id]=r.includes(o)?r.filter(x=>x!==o):[...r,o]}ref()};w.appendChild(b)});d.appendChild(w);i.w=w;if(i.rg){const rv=document.createElement('div');rv.className='rgv';d.appendChild(rv);i.rv=rv}if(!NN.has(i.id)){const nt=document.createElement('textarea');nt.rows=1;nt.className='note auto hide';nt.onkeydown=ev=>{if(ev.key==='Enter')ev.preventDefault()};nt.placeholder='Notes (optional)';nt.oninput=()=>{a[i.id+'_n']=nt.value;ref()};d.appendChild(nt);i.nt=nt}}
+if(i.t==='p'||i.t==='m'){const w=document.createElement('div');w.className='pills';i.o.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>{if(i.rg){let r=a[i.id]?String(a[i.id]).split('-'):[];if(r.includes(o))r=r.filter(x=>x!==o);else r=r.length>=2?[o]:[...r,o];r.sort((x,y)=>i.o.indexOf(x)-i.o.indexOf(y));a[i.id]=r.length?r.join('-'):undefined}else if(i.t==='p')a[i.id]=a[i.id]===o?undefined:o;else{const r=a[i.id]||[];a[i.id]=r.includes(o)?r.filter(x=>x!==o):[...r,o]}ref()};w.appendChild(b)});d.appendChild(w);i.w=w;if(i.rg){const rv=document.createElement('div');rv.className='rgv';d.appendChild(rv);i.rv=rv}if(!NN.has(i.id)){const nt=document.createElement('textarea');nt.rows=1;nt.className='note auto hide';nt.onkeydown=ev=>{if(ev.key==='Enter')ev.preventDefault()};nt.placeholder=i.sub||'Notes (optional)';nt.oninput=()=>{a[i.id+'_n']=nt.value;ref()};d.appendChild(nt);i.nt=nt}}
 else if(i.t==='n'){const g=document.createElement('div');g.className='n3';i.ns=[];const nx=()=>{const D=a[i.id+'d'],T2=a[i.id+'t'],Z=a[i.id+'z'];if(!D||!T2||!Z)return undefined;const[y,m,dd]=D.split('-');let[h,mi]=T2.split(':');const ap=h>=12?'PM':'AM';h=h%12||12;return m+'/'+dd+'/'+y+' '+String(h).padStart(2,'0')+':'+mi+' '+ap+' '+Z};[['date','mm/dd/yyyy','d'],['time','--:-- --','t'],['text','Time zone (e.g. EST)','z']].forEach(([ty,ph,k])=>{const x=document.createElement('input');x.type='text';x.placeholder=ph;
 if(ty==='text'){x.oninput=()=>{a[i.id+k]=x.value||undefined;a[i.id]=nx();ref()}}
 else{x.readOnly=true;x.className='pk';x.setAttribute('inputmode','none');x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.click()}};x.onclick=()=>openPick(ty,x,a[i.id+k],v=>{a[i.id+k]=v||undefined;x.value=v?(ty==='date'?fmtD(v):fmtT(v)):'';a[i.id]=nx();ref()})}
 g.appendChild(x);i.ns.push(x)});d.appendChild(g)}
-else{const e=document.createElement('textarea');e.rows=i.id==='z2'?5:(i.t==='a'?3:1);e.className=i.id==='z2'?'t5':'auto'+(i.t==='a'?' big':'');if(i.t!=='a')e.onkeydown=ev=>{if(ev.key==='Enter')ev.preventDefault()};if(i.id==='c1')e.placeholder='One per line, or write "None"';if(i.id==='a4'){e.placeholder='MM/DD/YYYY';e.inputMode='numeric';e.maxLength=10;e.autocomplete='off'}e.oninput=()=>{if(i.id==='a4'&&/^[\d\/]*$/.test(e.value)){const d=e.value.replace(/\D/g,'').slice(0,8);e.value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d}a[i.id]=e.value;ref()};d.appendChild(e);i.e=e}}
+else{const e=document.createElement('textarea');e.rows=i.id==='z2'?5:(i.t==='a'?3:1);e.className=i.id==='z2'?'t5':'auto'+(i.t==='a'?' big':'');if(i.t!=='a')e.onkeydown=ev=>{if(ev.key==='Enter')ev.preventDefault()};if(i.id==='c1'||i.id==='c2')e.placeholder='One per line, or write "None"';if(i.id==='a4'){e.placeholder='MM/DD/YYYY';e.inputMode='numeric';e.maxLength=10;e.autocomplete='off'}e.oninput=()=>{if(i.id==='a4'&&/^[\d\/]*$/.test(e.value)){const d=e.value.replace(/\D/g,'').slice(0,8);e.value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d}a[i.id]=e.value;ref()};d.appendChild(e);i.e=e}}
 if(s.id==='B'){if(i.t==='h'){cur=document.createElement('div');cur.className='grp';sec.appendChild(cur)}(cur||sec).appendChild(d)}else sec.appendChild(d);els.push(i)})});
 
 const vis=i=>!i.show||i.show();
@@ -654,7 +652,7 @@ function ref(){syncTz();let tot=0,ok=0;
 S.forEach(s=>{let n=0;s.it.forEach(i=>{const v=vis(i);i.d.classList.toggle('hide',!v);if(v&&i.t==='k'){tot++;if(a[i.id])ok++;i.d.classList.remove('miss');i.cb.checked=!!a[i.id]}if(!v||!i.l)return;n++;
 i.l.firstChild.textContent=i.nonum?'':n+'.';i.l.lastChild.textContent=typeof i.q==='function'?i.q():i.q;i.d.classList.remove('miss');
 if(!i.opt){tot++;if(done(i))ok++}
-if(i.rv)i.rv.textContent=a[i.id]?'Answer: '+rgd(i.id,a[i.id]):'';if(i.w)[...i.w.children].forEach(b=>b.classList.toggle('on',i.rg?(a[i.id]?String(a[i.id]).split('-'):[]).includes(b.textContent):i.t==='p'?a[i.id]===b.textContent:(a[i.id]||[]).includes(b.textContent)));if(i.nt){let has=Array.isArray(a[i.id])?a[i.id].length>0:a[i.id]!==undefined;if(i.nn0&&a[i.id]==='No')has=false;const showN=has&&!(FU[i.id]&&FU[i.id]());i.nt.classList.toggle('hide',!showN);if(!showN){delete a[i.id+'_n'];i.nt.value=''}}if(i.ns)['d','t','z'].forEach((k,j)=>{if(a[i.id+k]===undefined&&i.ns[j].value)i.ns[j].value=''});})});
+if(i.rv)i.rv.textContent=a[i.id]?'Answer: '+rgd(i.id,a[i.id]):'';if(i.w)[...i.w.children].forEach(b=>b.classList.toggle('on',i.rg?(a[i.id]?String(a[i.id]).split('-'):[]).includes(b.textContent):i.t==='p'?a[i.id]===b.textContent:(a[i.id]||[]).includes(b.textContent)));if(i.nt){let has=Array.isArray(a[i.id])?a[i.id].length>0:a[i.id]!==undefined;if(i.nn0&&a[i.id]==='No')has=false;const showN=i.sub?a[i.id]==='Yes':has&&!(FU[i.id]&&FU[i.id]());i.nt.classList.toggle('hide',!showN);if(!showN){delete a[i.id+'_n'];i.nt.value=''}}if(i.ns)['d','t','z'].forEach((k,j)=>{if(a[i.id+k]===undefined&&i.ns[j].value)i.ns[j].value=''});})});
 document.querySelectorAll('textarea.auto').forEach(fit);cnt.textContent=ok+' of '+tot+' answered';{const mq=els.find(x=>x.t==='x');if(mq){const lf=tot-ok;if(lf>0){mq.mq.innerHTML=lf+' left to answer. <a href="#" id="gm">Go to missed question</a>';mq.mq.firstChild;const g=mq.mq.querySelector('#gm');g.onclick=e=>{e.preventDefault();miss.onclick()}}else mq.mq.textContent='All questions answered.'}}while(bar.children.length<tot)bar.appendChild(document.createElement('i'));while(bar.children.length>tot)bar.lastChild.remove();[...bar.children].forEach((d,n)=>d.classList.toggle('on',n<ok));sum()}
 const L=id=>Array.isArray(a[id])?a[id].join(', '):(a[id]||'');
 const j=(...p)=>p.filter(Boolean).join('; ');
@@ -662,9 +660,9 @@ function sum(){const op1=open('b1','b2'),op2=open('b10','b11');
 const rows=[
 ['Client Email',L('a3')],['Call Transcript',L('z2')],['Height',L('a6')],['Weight',L('a7')],['Date of Birth',dobFmt(L('a4'))],['Biological Sex',L('a5')],
 ['Health Conditions',j(a.b20==='No'?'No ongoing medical conditions reported.':j(L('b21'),a.b22==='Yes'&&'Thyroid condition',a.b23==='Yes'&&'Cancer treatment',a.b24==='Yes'&&'Kidney disease or problem',a.b26==='Yes'&&'Neurological condition',a.b30==='Yes'&&'Other conditions: '+(L('b30_n')||'yes')),open('b1','b2')&&'Heart/circulation: see cardiac flags',a.b13==='Yes'&&'Osteoporosis/osteopenia',a.b14==='Yes'&&'Spine condition',L('b15')&&'Pain: '+L('b15'),L('b28')&&'Other: '+L('b28'))],
-['Medications & Supplements',L('c1')],
+['Medications',L('c1')],['Supplements',L('c2')],
 ['Surgeries (past & upcoming)',a.b10==='No'?'No surgery in the last 3 months or planned in the next 3.':j(a.b10,L('b12'))],
-['GLP-1 Medication',a.c3==='Yes'?'Yes: '+L('c4'):a.c3||''],
+['GLP-1 Medication',a.c3==='Yes'?'Yes: '+L('c3_n'):a.c3||''],
 ['Cardiac / Breathing Flags',closed('b1','b2')?'No cardiac symptoms or history reported.':j('Symptoms: '+L('b1'),'Treated: '+L('b2'),L('b3')&&'Rhythm: '+L('b3'),L('b4')&&'Event: '+L('b4'),L('b5')&&'BP: '+L('b5'),L('b6')&&'Blood thinner: '+L('b6'),L('b7')&&'Swelling/calf/breath: '+L('b7'),L('b8')&&'Clot: '+L('b8'),L('b9'))],
 ['Falls / Balance',a.b17==='No'?'No falls, unsteadiness or fear of falling reported. Mobility aid: '+L('b19'):j(a.b17&&'Falls/unsteady: '+a.b17,L('b18'),'Mobility aid: '+L('b19'))],
 ['Floor Access',L('d1')],
@@ -672,7 +670,7 @@ const rows=[
 ['Cooking Situation',j(L('f1')&&'Food: '+L('f1'),L('f2')&&'Chewing/swallowing: '+L('f2'),L('f3')&&'Cooks: '+L('f3'),cooks()&&L('f4')&&'Time: '+L('f4'),cooks()&&L('f5')&&'For others: '+L('f5'),cooks()&&L('f6'),a.f3==='Someone else'&&L('f7'))],
 ['Goals',j(L('h1'),L('h2'))],
 ['Doctor Follow-ups Given',j(L('i2'),L('i1')&&'Doctor knows everything discussed: '+L('i1'))],
-['Question Notes',Object.keys(a).filter(k=>k.endsWith('_n')&&a[k]).map(k=>{const i=els.find(x=>x.id===k.slice(0,-2));const q=i?(typeof i.q==='function'?i.q():i.q):k;return q.slice(0,60)+': '+a[k]}).join('\n')]];
+['Question Notes',Object.keys(a).filter(k=>k.endsWith('_n')&&a[k]&&!(els.find(x=>x.id===k.slice(0,-2))||{}).sub).map(k=>{const i=els.find(x=>x.id===k.slice(0,-2));const q=i?(typeof i.q==='function'?i.q():i.q):k;return q.slice(0,60)+': '+a[k]}).join('\n')]];
 document.getElementById('sum').innerHTML=rows.map((r,n)=>'<div class="sc"><b>'+r[0]+'</b><div class="sr"><span'+(r[0]==='Call Transcript'?' class="tr"':'')+'>'+(r[1]?r[1].replace(/[&<]/g,c=>c=='&'?'&amp;':'&lt;'):'--')+'</span><button type="button" class="cb" data-n="'+n+'" title="Copy" aria-label="Copy '+r[0]+'">'+CI+'</button></div></div>').join('');window._rows=rows}
 
 miss.onclick=()=>{const i=els.find(i=>(i.l||i.t==='k')&&vis(i)&&!i.opt&&!done(i));if(i){i.d.classList.add('miss');i.d.scrollIntoView({behavior:'smooth',block:'center'})}};
