@@ -430,6 +430,13 @@ section>h2,section>h2 *,section>h2 .sn,section>h2 .sdt,.t,header h1{font-weight:
 html.mac section>h2,html.mac section>h2 *,html.mac .t,html.mac header h1{font-weight:600!important}
 header .c,html.mac header .c{font-weight:400}
 html.mac header .c{font-weight:300!important}
+/* ===== Hanging indent: wrapped lines and options align with first letter ===== */
+.ql{display:flex;align-items:flex-start}
+.ql b{flex:none;width:30px;margin-right:0!important;white-space:nowrap}
+.ql b:empty{display:none}
+.ql>span{flex:1;min-width:0}
+.q:has(.ql b:not(:empty))>:not(.ql){margin-left:30px!important;width:calc(100% - 30px)}
+.q:has(.ql b:not(:empty))>.pills{width:auto!important}
 </style></head>
 <body>
 <header><div class="hl"><button type="button" class="lg" id="lg" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/><path d="M3.5 12.5h4l1.6-3 2.4 6 1.8-3h7.2"/></svg></button><div class="ht"><h1>NUYU Health Client Intake V2</h1><div class="c" id="miss" title="Go to missed question" style="cursor:pointer"><span id="cnt">0 of 0 answered</span></div></div></div>
