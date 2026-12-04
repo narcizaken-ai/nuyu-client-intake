@@ -667,16 +667,16 @@ put(fname(),M,y+16,18,'bold',DK);y+=30;
 put('Status: '+(un>0?'Incomplete ('+un+' unanswered)':'Complete')+'      Date: '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),M,y+9,9.5,'normal',MU);y+=20;
 {const yy=y;add(()=>{dc([170,186,194]);doc.setLineWidth(1.2);doc.line(M,yy,W-M,yy)})}y+=22;
 const rule=(hex,yy)=>add(()=>{dc(mx(hex,.35));doc.setLineWidth(.6);doc.line(X0,yy,X0+IW,yy)});
-const card=(hex,num,qt,ans,note,ext)=>{const x=M+12+GI,cw=CW-24-2*GI,pad=10,nx=num?16:0,AI=14;
+const card=(hex,num,qt,ans,note,ext)=>{const x=M+12+GI,cw=CW-24-2*GI,pad=6,nx=num?16:0,AI=14;
 const ql=wrap(qt,10,'normal',cw-2*pad-nx),al=wrap(ans||'--',11,'bold',cw-2*pad-nx-AI),nl=note?wrap('Note: '+note,9.5,'italic',cw-2*pad-nx-AI):[],el=ext?wrap(ext.lab,10,'normal',cw-2*pad-nx):[],ev=ext?wrap(ext.v,11,'bold',cw-2*pad-nx-AI):[];
-const rows=[...ql.map((t,k)=>({t,s:10,st:'normal',c:QC,lh:13.5,x:nx,num:k===0&&num})),...al.map((t,k)=>({t,s:11,st:'bold',c:ans?DK:[140,155,165],lh:15,x:nx+AI,gap:k===0?5:0})),...nl.map((t,k)=>({t,s:9.5,st:'italic',c:MU,lh:13,x:nx+AI,gap:k===0?4:0})),...el.map((t,k)=>({t,s:10,st:'normal',c:QC,lh:13.5,x:nx,gap:k===0?9:0})),...ev.map((t,k)=>({t,s:11,st:'bold',c:DK,lh:15,x:nx+AI,gap:k===0?5:0}))];
+const rows=[...ql.map((t,k)=>({t,s:10,st:'normal',c:QC,lh:13,x:nx,num:k===0&&num})),...al.map((t,k)=>({t,s:11,st:'bold',c:ans?DK:[140,155,165],lh:14,x:nx+AI,gap:k===0?3:0})),...nl.map((t,k)=>({t,s:9.5,st:'italic',c:MU,lh:13,x:nx+AI,gap:k===0?4:0})),...el.map((t,k)=>({t,s:10,st:'normal',c:QC,lh:13.5,x:nx,gap:k===0?6:0})),...ev.map((t,k)=>({t,s:11,st:'bold',c:DK,lh:14,x:nx+AI,gap:k===0?3:0}))];
 const hh=r=>r.lh+(r.gap||0),tot=2*pad+rows.reduce((s,r)=>s+hh(r),0);
 if(y+tot>H-M&&tot<=H-2*M-30)np();
 while(rows.length){const av=H-M-y-2*pad;let take=[],s=0;for(const r of rows){if(s+hh(r)>av)break;s+=hh(r);take.push(r)}
 if(!take.length){np();continue}rows.splice(0,take.length);const h=2*pad+s,yy=y;
 add(()=>{fc(mx(hex,.10));dc(mx(hex,.45));doc.setLineWidth(.8);doc.roundedRect(x,yy,cw,h,Math.min(h/2,20),Math.min(h/2,20),'FD')});
 let cy=yy+pad;take.forEach(r=>{cy+=(r.gap||0);if(r.num)put(num+'.',x+pad,cy+r.s*.95,10,'bold',mx(hex,.85,[0,0,0]));put(r.t,x+pad+r.x,cy+r.s*.95,r.s,r.st,r.c);cy+=r.lh});
-y+=h;if(rows.length)np()}y+=8};
+y+=h;if(rows.length)np()}y+=6};
 S.forEach((sc,k)=>{const items=sc.it.filter(vis);if(!items.length)return;need(130);const hex=COL[k%COL.length][0],OC=rgb(COL[k%COL.length][1]);seg={top:y,hex};const yy=y;
 add(()=>{fc(rgb(hex));doc.roundedRect(M+.6,yy+.6,CW-1.2,56,25,25,'F');fc(mx(hex,.07));doc.rect(M+.6,yy+38.6,CW-1.2,20,'F');const cx=M+24,cy=yy+19.3;fc(lt(hex,.14));doc.circle(cx,cy,9,'F');fc(lt(hex,.28));doc.circle(cx,cy,6.5,'F');fc(lt(hex,.45));doc.circle(cx,cy,4.4,'F');fc(lt(hex,.7));doc.circle(cx,cy,2.6,'F')});
 const HC=lt(hex,.88);doc.setFont('helvetica','normal');doc.setFontSize(11);const HN=sc.n.toUpperCase(),HT=sc.h.toUpperCase(),w1=doc.getTextWidth(HN)+HN.length*1;
@@ -685,16 +685,16 @@ let n=0;
 if(sc.id==='PRE'||sc.id==='A'){
  const qs=items.filter(i=>!['w','x','h','c'].includes(i.t));let first=1;
  const rowH=(ls,ahs)=>Math.max(ls,ahs)*13.5+16;
- if(sc.id==='PRE'){const cx=M+12,cw=CW-24,pad=10,LW=cw-2*pad-132;qs.forEach(i=>{n++;const lab=typeof i.q==='function'?i.q():i.q;const ql=wrap(n+'.  '+lab,10,'normal',LW),al=wrap(Lg(i.id)||'--',10,'normal',108);const h=Math.max(ql.length*13.5,al.length*13.5)+2*pad;need(h+8);const yy=y;
+ if(sc.id==='PRE'){const cx=M+12,cw=CW-24,pad=7,LW=cw-2*pad-132;qs.forEach(i=>{n++;const lab=typeof i.q==='function'?i.q():i.q;const ql=wrap(n+'.  '+lab,10,'normal',LW),al=wrap(Lg(i.id)||'--',10,'normal',108);const h=Math.max(ql.length*13.5,al.length*13.5)+2*pad;need(h+6);const yy=y;
   add(()=>{fc(mx(hex,.10));dc(mx(hex,.45));doc.setLineWidth(.8);doc.roundedRect(cx,yy,cw,h,Math.min(h/2,22),Math.min(h/2,22),'FD')});
-  const WC=DK;ql.forEach((t,m)=>put(t,cx+pad+2,yy+pad+m*13.5+9.5,10,'normal',WC));put(':',cx+pad+LW+8,yy+pad+9.5,10,'normal',WC);al.forEach((t,m)=>put(t,cx+pad+LW+22,yy+pad+m*13.5+9.5,10,'normal',Lg(i.id)?WC:[140,155,165]));y+=h+8})}
+  const WC=DK;ql.forEach((t,m)=>put(t,cx+pad+2,yy+pad+m*13.5+9.5,10,'normal',WC));put(':',cx+pad+LW+8,yy+pad+9.5,10,'normal',WC);al.forEach((t,m)=>put(t,cx+pad+LW+22,yy+pad+m*13.5+9.5,10,'normal',Lg(i.id)?WC:[140,155,165]));y+=h+6})}
  else{const short={a1:'Recording Consent:',a2:'Full Name:',a3:'Email Address:',a4:'Date of Birth:',a5:'Biological Sex:',a6:'Height:',a7:'Current Weight:',a8:'Time Zone:',a9:'Phone Number:'};
   const cx=M+12,cw=CW-24,pad=12,gap=8,hw=(cw-gap)/2,LWa=96;const WC=DK;
   const cell=(id,x,rw)=>{const v=id==='a4'?dobFmt(Lg(id)):Lg(id);const aw=rw-2*pad-LWa;return{id,x,rw,v,ls:wrap(short[id],10,'normal',LWa-6),as:wrap(v||'--',10,'normal',aw)}};
   const rowsA=[[cell('a1',cx,cw)],[cell('a2',cx,hw),cell('a3',cx+hw+gap,hw)],[cell('a4',cx,hw),cell('a5',cx+hw+gap,hw)],[cell('a6',cx,hw),cell('a7',cx+hw+gap,hw)],[cell('a8',cx,hw),cell('a9',cx+hw+gap,hw)]];
-  rowsA.forEach(r=>{const h=Math.max(...r.map(c=>Math.max(c.ls.length,c.as.length)))*13.5+20;need(h+8);const yy=y;
+  rowsA.forEach(r=>{const h=Math.max(...r.map(c=>Math.max(c.ls.length,c.as.length)))*13.5+14;need(h+6);const yy=y;
    r.forEach(c=>{add(()=>{fc(mx(hex,.10));dc(mx(hex,.45));doc.setLineWidth(.8);doc.roundedRect(c.x,yy,c.rw,h,Math.min(h/2,22),Math.min(h/2,22),'FD')});
-    c.ls.forEach((t,m)=>put(t,c.x+pad,yy+10+m*13.5+9.5,10,'normal',WC));c.as.forEach((t,m)=>put(t,c.x+pad+LWa,yy+10+m*13.5+9.5,10,'normal',c.v?WC:[140,155,165]))});y+=h+8})}
+    c.ls.forEach((t,m)=>put(t,c.x+pad,yy+7+m*13.5+9.5,10,'normal',WC));c.as.forEach((t,m)=>put(t,c.x+pad+LWa,yy+7+m*13.5+9.5,10,'normal',c.v?WC:[140,155,165]))});y+=h+6})}
 }else{
  const used=new Set();items.forEach((i,ix)=>{if(i.t==='w'||i.t==='x'||used.has(i))return;
   if(i.t==='h'){if(gseg){closeG(y);gseg=null;GI=0;y+=8}need(120);y+=2;const yy=y;gseg={top:yy,hex};add(()=>{fc(rgb(hex));doc.roundedRect(M+12,yy,CW-24,36,14,14,'F');doc.rect(M+12,yy+18,CW-24,18,'F')});put(i.q.toUpperCase(),M+34,yy+22.5,11,'normal',lt(hex,.88),{charSpace:1});y+=36+10;GI=10;return}
