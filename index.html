@@ -560,9 +560,12 @@ C('B3','No falls, unsteadiness or fear of falling reported.',()=>a.b17==='No'),
 H('Ongoing conditions'),
 P('b20','Are you managing any ongoing medical conditions? For example diabetes or prediabetes, anything with your kidneys or thyroid, a neurological condition such as MS (multiple sclerosis), Parkinson\'s or neuropathy, or cancer treatment. (Name the examples out loud.)',YNN),
 C('B4','No ongoing medical conditions reported.',()=>a.b20==='No'),
-T('b21','Diabetes or prediabetes: diet or medication, and is insulin part of it?',{show:()=>a.b20&&a.b20!=='No'}),
-P('b22','Thyroid: is it well controlled?',['Yes','No','Not sure','N/A'],{show:()=>a.b20&&a.b20!=='No'}),
-P('b23','Are you in treatment for cancer?',['Yes','No','N/A'],{show:()=>a.b20&&a.b20!=='No'}),
+P('b21','Any diabetes or prediabetes?',YNN,{show:()=>a.b20&&a.b20!=='No'}),
+M('b32','Is it being managed by diet or medication? (choose one or both)',['Diet','Medication'],{show:()=>a.b20&&a.b20!=='No'&&a.b21==='Yes'}),
+P('b33','Is insulin part of it?',['Yes','No'],{show:()=>a.b20&&a.b20!=='No'&&a.b21==='Yes'&&(a.b32||[]).includes('Medication')}),
+P('b22','Any thyroid condition?',YNN,{show:()=>a.b20&&a.b20!=='No'}),
+P('b34','Is it well controlled?',YNN,{show:()=>a.b20&&a.b20!=='No'&&a.b22==='Yes'}),
+P('b23','Are you in treatment for cancer?',['Yes','No'],{show:()=>a.b20&&a.b20!=='No'}),
 P('b24','Do you have kidney disease or a kidney problem?',YNN,{show:()=>a.b20&&a.b20!=='No'}),
 P('b26','Do you have any neurological conditions, such as MS (multiple sclerosis), Parkinson\'s or neuropathy?',YNN,{show:()=>a.b20&&a.b20!=='No'}),
 H('Pregnancy'),
@@ -624,8 +627,8 @@ A('z2','Call Transcript (paste transcription here)',{opt:1,nonum:1}),
 {t:'x'}]}];
 
 const COL=[['#1fa35a','#fff'],['#0fa89e','#fff'],['#2b82ff','#fff'],['#a352e8','#fff'],['#f2434f','#fff'],['#f47b1c','#fff'],['#e3a900','#fff'],['#7dbb2a','#fff'],['#1fa35a','#fff'],['#2b82ff','#fff'],['#a352e8','#fff'],['#f2434f','#fff']];
-const NN=new Set(['p1','p2','p3','a1','a5','g2','i1','i5','b25','b16']);
-const FU={d6:()=>a.d6&&a.d6!=='No',b1:()=>a.b1&&a.b1!=='No',b2:()=>a.b2&&a.b2!=='No',b6:()=>a.b6==='Yes',b10:()=>a.b10==='Yes',b11:()=>a.b11&&a.b11!=='No',b17:()=>a.b17&&a.b17!=='No',b20:()=>a.b20&&a.b20!=='No',b27:()=>a.b27&&a.b27!=='No',c3:()=>a.c3==='Yes',e3:()=>a.e3==='Yes'};
+const NN=new Set(['p1','p2','p3','a1','a5','g2','i1','i5','b25','b16','b32']);
+const FU={b21:()=>a.b21==='Yes',b22:()=>a.b22==='Yes',d6:()=>a.d6&&a.d6!=='No',b1:()=>a.b1&&a.b1!=='No',b2:()=>a.b2&&a.b2!=='No',b6:()=>a.b6==='Yes',b10:()=>a.b10==='Yes',b11:()=>a.b11&&a.b11!=='No',b17:()=>a.b17&&a.b17!=='No',b20:()=>a.b20&&a.b20!=='No',b27:()=>a.b27&&a.b27!=='No',c3:()=>a.c3==='Yes',e3:()=>a.e3==='Yes'};
 const f=document.getElementById('f'),els=[];
 gh.style.setProperty('--ac',COL[11][0]);gh.style.setProperty('--on',COL[11][1]);
 S.forEach((s,k)=>{const sec=document.createElement('section');sec.style.setProperty('--ac',COL[k][0]);sec.style.setProperty('--on',COL[k][1]);sec.innerHTML='<h2><span class="sn">'+s.n+'</span><span class="sdt">|</span><span>'+s.h.replace(/\b[a-z]/g,m=>m.toUpperCase())+'</span></h2>';f.appendChild(sec);let cur=null;
@@ -661,7 +664,7 @@ const j=(...p)=>p.filter(Boolean).join('; ');
 function sum(){const op1=open('b1','b2'),op2=open('b10','b11');
 const rows=[
 ['Client Email',L('a3')],['Call Transcript',L('z2')],['Height',L('a6')],['Weight',L('a7')],['Date of Birth',dobFmt(L('a4'))],['Biological Sex',L('a5')],
-['Health Conditions',j(a.b20==='No'?'No ongoing medical conditions reported.':j(L('b21'),a.b22==='Yes'&&'Thyroid condition',a.b23==='Yes'&&'Cancer treatment',a.b24==='Yes'&&'Kidney disease or problem',a.b26==='Yes'&&'Neurological condition'),open('b1','b2')&&'Heart/circulation: see cardiac flags',a.b13==='Yes'&&'Osteoporosis/osteopenia',a.b14==='Yes'&&'Spine condition',(a.b15==='Yes'||a.b15==='Not sure')&&'Pain: '+(L('b15_n')||a.b15),L('b28')&&'Other: '+L('b28'))],
+['Health Conditions',j(a.b20==='No'?'No ongoing medical conditions reported.':j(a.b21==='Yes'&&'Diabetes/prediabetes'+(L('b32')||a.b33==='Yes'?': '+[(a.b32||[]).length?L('b32'):'',a.b33==='Yes'&&'insulin'].filter(Boolean).join(', '):''),a.b22==='Yes'&&'Thyroid condition'+(a.b34?' (well controlled: '+a.b34+')':''),a.b23==='Yes'&&'Cancer treatment',a.b24==='Yes'&&'Kidney disease or problem',a.b26==='Yes'&&'Neurological condition'),open('b1','b2')&&'Heart/circulation: see cardiac flags',a.b13==='Yes'&&'Osteoporosis/osteopenia',a.b14==='Yes'&&'Spine condition',(a.b15==='Yes'||a.b15==='Not sure')&&'Pain: '+(L('b15_n')||a.b15),L('b28')&&'Other: '+L('b28'))],
 ['Medications',L('c1')],['Supplements',L('c2')],
 ['Surgeries (past & upcoming)',a.b10==='No'?'No surgery in the last 3 months or planned in the next 3.':j(a.b10,L('b12'))],
 ['GLP-1 Medication',a.c3==='Yes'?'Yes: '+L('c3_n'):a.c3||''],
