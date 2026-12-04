@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><meta charset="utf-8">
+<html lang="en"><head><script>document.documentElement.dataset.glass='1'</script><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NUYU Client Intake V2</title>
 <script>try{var _t=localStorage.getItem("nuyuTheme2");if(!_t)_t="light";document.documentElement.dataset.theme=_t;var _m=document.createElement("meta");_m.name="color-scheme";document.head.appendChild(_m);var _u=function(){_m.content=document.documentElement.dataset.theme==="light"?"only light":"dark"};_u();new MutationObserver(_u).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}</script>
@@ -470,6 +470,29 @@ html.mac header .c{font-weight:300!important}
 /* ===== Background: Sunset (orange, pink, violet) ===== */
 :root[data-theme="light"] body{background-image:radial-gradient(60% 45% at 12% 8%,rgba(251,146,60,.26),transparent 70%),radial-gradient(50% 40% at 92% 28%,rgba(236,72,153,.22),transparent 70%),radial-gradient(60% 50% at 40% 100%,rgba(139,92,246,.20),transparent 70%)!important;background-repeat:no-repeat;background-attachment:fixed}
 :root:not([data-theme="light"]) body{background-image:radial-gradient(60% 45% at 12% 8%,rgba(251,146,60,.16),transparent 70%),radial-gradient(50% 40% at 92% 28%,rgba(236,72,153,.14),transparent 70%),radial-gradient(60% 50% at 40% 100%,rgba(139,92,246,.14),transparent 70%)!important;background-repeat:no-repeat;background-attachment:fixed}
+/* ===== Liquid glass (preview) ===== */
+html[data-glass] header{-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8)}
+html[data-glass]:root[data-theme="light"] header{background:rgba(255,255,255,.45)!important;border-bottom:1px solid rgba(255,255,255,.7)!important}
+html[data-glass]:root:not([data-theme="light"]) header{background:rgba(18,20,30,.42)!important;border-bottom:1px solid rgba(255,255,255,.14)!important}
+html[data-glass] section,html[data-glass] .q,html[data-glass] .grp{-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8)}
+/* light */
+html[data-glass]:root[data-theme="light"] section{background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 14%,rgba(255,255,255,.62)),color-mix(in srgb,var(--ac) 6%,rgba(255,255,255,.2)))!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.3),0 14px 38px rgba(70,40,100,.14)!important}
+html[data-glass]:root[data-theme="light"] section>h2{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 82%,transparent),color-mix(in srgb,var(--ac) 52%,transparent))!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6)}
+html[data-glass]:root[data-theme="light"] .grp{background:rgba(255,255,255,.28)!important;border:1px solid rgba(255,255,255,.8)!important;box-shadow:inset 0 1px 0 #fff!important}
+html[data-glass]:root[data-theme="light"] .grp>.t{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 72%,transparent),color-mix(in srgb,var(--ac) 44%,transparent))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+html[data-glass]:root[data-theme="light"] .q{background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 16%,rgba(255,255,255,.7)),color-mix(in srgb,var(--ac) 8%,rgba(255,255,255,.3)))!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1.5px 0 #fff,0 8px 22px rgba(70,40,100,.10)!important}
+html[data-glass]:root[data-theme="light"] .pills button{background:rgba(255,255,255,.7)!important;border:1px solid #fff!important;box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(70,40,100,.14)!important}
+html[data-glass]:root[data-theme="light"] .pills button.on{background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 85%,#fff),var(--ac))!important;color:#fff!important;border-color:rgba(255,255,255,.75)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 20px color-mix(in srgb,var(--ac) 45%,transparent)!important}
+html[data-glass]:root[data-theme="light"] input,html[data-glass]:root[data-theme="light"] textarea{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 3px rgba(70,40,100,.10)!important}
+/* dark */
+html[data-glass]:root:not([data-theme="light"]) section{background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 16%,rgba(255,255,255,.08)),color-mix(in srgb,var(--ac) 6%,rgba(255,255,255,.02)))!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 14px 40px rgba(0,0,0,.4)!important}
+html[data-glass]:root:not([data-theme="light"]) section>h2{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 60%,transparent),color-mix(in srgb,var(--ac) 32%,transparent))!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35)}
+html[data-glass]:root:not([data-theme="light"]) .grp{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.16)!important}
+html[data-glass]:root:not([data-theme="light"]) .grp>.t{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 50%,transparent),color-mix(in srgb,var(--ac) 26%,transparent))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+html[data-glass]:root:not([data-theme="light"]) .q{background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 22%,rgba(255,255,255,.08)),color-mix(in srgb,var(--ac) 9%,rgba(255,255,255,.03)))!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.32),0 8px 22px rgba(0,0,0,.3)!important}
+html[data-glass]:root:not([data-theme="light"]) .pills button{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)!important}
+html[data-glass]:root:not([data-theme="light"]) .pills button.on{background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 80%,#fff),var(--ac))!important;color:#fff!important;border-color:rgba(255,255,255,.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 20px color-mix(in srgb,var(--ac) 40%,transparent)!important}
+html[data-glass]:root:not([data-theme="light"]) input,html[data-glass]:root:not([data-theme="light"]) textarea{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.22)!important}
 </style></head>
 <body>
 <header><div class="hl"><button type="button" class="lg" id="lg" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/><path d="M3.5 12.5h4l1.6-3 2.4 6 1.8-3h7.2"/></svg></button><div class="ht"><h1>NUYU Health Client Intake V2</h1><div class="c" id="miss" title="Go to missed question" style="cursor:pointer"><span id="cnt">0 of 0 answered</span></div></div></div>
