@@ -796,7 +796,7 @@ if(b.dataset.v){set(b.dataset.v);closePick();return}
 if(b.dataset.a==='today'){set(todayIso);closePick()}else if(b.dataset.a==='clear'){set('');closePick()}};draw()}
 else{let H=null,Mi=null,AP=null;if(cur){const q=cur.split(':'),h24=+q[0];H=h24%12||12;Mi=+q[1];AP=h24>=12?'PM':'AM'}
 const draw=()=>{let hh='',mm='',ap='';for(let n=1;n<=12;n++)hh+='<button type="button" class="tb'+(n===H?' sel':'')+'" data-h="'+n+'">'+n+'</button>';
-for(let n=0;n<60;n+=5)mm+='<button type="button" class="tb'+(n===Mi?' sel':'')+'" data-m="'+n+'">'+z2(n)+'</button>';
+for(let n=0;n<60;n+=30)mm+='<button type="button" class="tb'+(n===Mi?' sel':'')+'" data-m="'+n+'">'+z2(n)+'</button>';
 ['AM','PM'].forEach(x=>{ap+='<button type="button" class="tb'+(x===AP?' sel':'')+'" data-p="'+x+'">'+x+'</button>'});
 pp.innerHTML='<div class="tc"><div class="tcol">'+hh+'</div><div class="tcol">'+mm+'</div><div class="tcol ap">'+ap+'</div></div><div class="pf"><button type="button" class="pl" data-a="clear">Clear</button><button type="button" class="pl" data-a="done">Done</button></div>'};
 const commit=()=>{if(H==null)H=9;if(Mi==null)Mi=0;if(AP==null)AP='AM';set(z2(H%12+(AP==='PM'?12:0))+':'+z2(Mi))};
