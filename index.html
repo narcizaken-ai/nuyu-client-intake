@@ -547,10 +547,11 @@ P('b10','Have you had any surgery in the last three months, or is any surgery sc
 T('b12','Surgery: which one, and did the surgeon clear you for exercise?',{show:()=>a.b10==='Yes'}),
 P('b11','Is anything going on with your bones, your back or your joints: osteoporosis or thinning bones, a spine condition, pain that is new or getting worse, or are you seeing a physical therapist right now?',YNN),
 C('B2','No musculoskeletal history or current pain reported.',()=>closed('b10','b11')),
-P('b13','Osteoporosis or osteopenia: any broken bones?',YNN,{show:()=>a.b11&&a.b11!=='No'}),
-P('b14','Spine: compression fracture, kyphoplasty, fusion, stenosis or scoliosis?',YNN,{show:()=>a.b11&&a.b11!=='No'}),
-T('b15','New or worsening pain: where, and how long?',{show:()=>a.b11&&a.b11!=='No'}),
-T('b16','Physical therapist: did they say anything about other exercise alongside it?',{show:()=>a.b11&&a.b11!=='No'}),
+P('b13','Do you have osteoporosis or osteopenia? Any broken bones?',YNN,{show:()=>a.b11&&a.b11!=='No'}),
+P('b14','Anything going on with your spine? Compression fracture, kyphoplasty, fusion, stenosis, or scoliosis?',YNN,{show:()=>a.b11&&a.b11!=='No'}),
+P('b15','Any pain that is new, unexplained, or getting worse?',YNN,{show:()=>a.b11&&a.b11!=='No',sub:'Where, and how long?',subAny:1}),
+P('b16','Are you seeing a physical therapist right now?',YNN,{show:()=>a.b11&&a.b11!=='No'}),
+P('b31','Did they say anything about other exercise alongside it?',['Fine to do other exercise','Hold off','They did not say'],{show:()=>a.b11&&a.b11!=='No'&&a.b16==='Yes'}),
 H('Balance and falls'),
 P('b17','In the past year, have you had any falls or near-misses where you caught yourself, or do you ever feel unsteady on your feet or worry about falling?',YNN),
 T('b18','How many times, what happened, and were you hurt?',{show:()=>a.b17&&a.b17!=='No'}),
@@ -584,7 +585,7 @@ P('d3','How long can you walk comfortably before you need a break?',['5 min','10
 P('d4','When you\'re standing and moving around, do you like to have something to hold onto?',['Does not need support','Prefers support','Needs support']),
 P('d5','Does heat make you feel noticeably worse?',YNN),
 P('d6','Any pain you\'re dealing with day to day?',YNN),
-T('d7',()=>a.b15?'Where is it, and what have you learned to avoid? You mentioned: "'+a.b15+'". Confirm.':'Where is it, and what have you learned to avoid?',{show:()=>a.d6&&a.d6!=='No'})]},
+T('d7',()=>a.b15_n?'Where is it, and what have you learned to avoid? You mentioned: "'+a.b15_n+'". Confirm.':'Where is it, and what have you learned to avoid?',{show:()=>a.d6&&a.d6!=='No'})]},
 {id:'E',n:'SECTION E',h:'Access & equipment',it:[
 M('e1','What do you have at home you could use?',['Weights','Bands','Treadmill','Bike','Other','Nothing']),
 P('e2','Is it set up and usable right now?',YNN,{show:()=>(a.e1||[]).some(x=>x!=='Nothing')}),
@@ -623,7 +624,7 @@ A('z2','Call Transcript (paste transcription here)',{opt:1,nonum:1}),
 {t:'x'}]}];
 
 const COL=[['#1fa35a','#fff'],['#0fa89e','#fff'],['#2b82ff','#fff'],['#a352e8','#fff'],['#f2434f','#fff'],['#f47b1c','#fff'],['#e3a900','#fff'],['#7dbb2a','#fff'],['#1fa35a','#fff'],['#2b82ff','#fff'],['#a352e8','#fff'],['#f2434f','#fff']];
-const NN=new Set(['p1','p2','p3','a1','a5','g2','i1','i5','b25']);
+const NN=new Set(['p1','p2','p3','a1','a5','g2','i1','i5','b25','b16']);
 const FU={d6:()=>a.d6&&a.d6!=='No',b1:()=>a.b1&&a.b1!=='No',b2:()=>a.b2&&a.b2!=='No',b6:()=>a.b6==='Yes',b10:()=>a.b10==='Yes',b11:()=>a.b11&&a.b11!=='No',b17:()=>a.b17&&a.b17!=='No',b20:()=>a.b20&&a.b20!=='No',b27:()=>a.b27&&a.b27!=='No',c3:()=>a.c3==='Yes',e3:()=>a.e3==='Yes'};
 const f=document.getElementById('f'),els=[];
 gh.style.setProperty('--ac',COL[11][0]);gh.style.setProperty('--on',COL[11][1]);
@@ -653,14 +654,14 @@ function ref(){syncTz();let tot=0,ok=0;
 S.forEach(s=>{let n=0;s.it.forEach(i=>{const v=vis(i);i.d.classList.toggle('hide',!v);if(v&&i.t==='k'){tot++;if(a[i.id])ok++;i.d.classList.remove('miss');i.cb.checked=!!a[i.id]}if(!v||!i.l)return;n++;
 i.l.firstChild.textContent=i.nonum?'':n+'.';i.l.lastChild.textContent=typeof i.q==='function'?i.q():i.q;i.d.classList.remove('miss');
 if(!i.opt){tot++;if(done(i))ok++}
-if(i.rv)i.rv.textContent=a[i.id]?'Answer: '+rgd(i.id,a[i.id]):'';if(i.w)[...i.w.children].forEach(b=>b.classList.toggle('on',i.rg?(a[i.id]?String(a[i.id]).split('-'):[]).includes(b.textContent):i.t==='p'?a[i.id]===b.textContent:(a[i.id]||[]).includes(b.textContent)));if(i.nt){let has=Array.isArray(a[i.id])?a[i.id].length>0:a[i.id]!==undefined;if(i.nn0&&a[i.id]==='No')has=false;const showN=i.sub?a[i.id]==='Yes':has&&!(FU[i.id]&&FU[i.id]());i.nt.classList.toggle('hide',!showN);if(!showN){delete a[i.id+'_n'];i.nt.value=''}}if(i.ns)['d','t','z'].forEach((k,j)=>{if(a[i.id+k]===undefined&&i.ns[j].value)i.ns[j].value=''});})});
+if(i.rv)i.rv.textContent=a[i.id]?'Answer: '+rgd(i.id,a[i.id]):'';if(i.w)[...i.w.children].forEach(b=>b.classList.toggle('on',i.rg?(a[i.id]?String(a[i.id]).split('-'):[]).includes(b.textContent):i.t==='p'?a[i.id]===b.textContent:(a[i.id]||[]).includes(b.textContent)));if(i.nt){let has=Array.isArray(a[i.id])?a[i.id].length>0:a[i.id]!==undefined;if(i.nn0&&a[i.id]==='No')has=false;const showN=i.sub?(i.subAny?(a[i.id]&&a[i.id]!=='No'):a[i.id]==='Yes'):has&&!(FU[i.id]&&FU[i.id]());i.nt.classList.toggle('hide',!showN);if(!showN){delete a[i.id+'_n'];i.nt.value=''}}if(i.ns)['d','t','z'].forEach((k,j)=>{if(a[i.id+k]===undefined&&i.ns[j].value)i.ns[j].value=''});})});
 document.querySelectorAll('textarea.auto').forEach(fit);cnt.textContent=ok+' of '+tot+' answered';{const mq=els.find(x=>x.t==='x');if(mq){const lf=tot-ok;if(lf>0){mq.mq.innerHTML=lf+' left to answer. <a href="#" id="gm">Go to missed question</a>';mq.mq.firstChild;const g=mq.mq.querySelector('#gm');g.onclick=e=>{e.preventDefault();miss.onclick()}}else mq.mq.textContent='All questions answered.'}}while(bar.children.length<tot)bar.appendChild(document.createElement('i'));while(bar.children.length>tot)bar.lastChild.remove();[...bar.children].forEach((d,n)=>d.classList.toggle('on',n<ok));sum()}
 const L=id=>Array.isArray(a[id])?a[id].join(', '):(a[id]||'');
 const j=(...p)=>p.filter(Boolean).join('; ');
 function sum(){const op1=open('b1','b2'),op2=open('b10','b11');
 const rows=[
 ['Client Email',L('a3')],['Call Transcript',L('z2')],['Height',L('a6')],['Weight',L('a7')],['Date of Birth',dobFmt(L('a4'))],['Biological Sex',L('a5')],
-['Health Conditions',j(a.b20==='No'?'No ongoing medical conditions reported.':j(L('b21'),a.b22==='Yes'&&'Thyroid condition',a.b23==='Yes'&&'Cancer treatment',a.b24==='Yes'&&'Kidney disease or problem',a.b26==='Yes'&&'Neurological condition'),open('b1','b2')&&'Heart/circulation: see cardiac flags',a.b13==='Yes'&&'Osteoporosis/osteopenia',a.b14==='Yes'&&'Spine condition',L('b15')&&'Pain: '+L('b15'),L('b28')&&'Other: '+L('b28'))],
+['Health Conditions',j(a.b20==='No'?'No ongoing medical conditions reported.':j(L('b21'),a.b22==='Yes'&&'Thyroid condition',a.b23==='Yes'&&'Cancer treatment',a.b24==='Yes'&&'Kidney disease or problem',a.b26==='Yes'&&'Neurological condition'),open('b1','b2')&&'Heart/circulation: see cardiac flags',a.b13==='Yes'&&'Osteoporosis/osteopenia',a.b14==='Yes'&&'Spine condition',(a.b15==='Yes'||a.b15==='Not sure')&&'Pain: '+(L('b15_n')||a.b15),L('b28')&&'Other: '+L('b28'))],
 ['Medications',L('c1')],['Supplements',L('c2')],
 ['Surgeries (past & upcoming)',a.b10==='No'?'No surgery in the last 3 months or planned in the next 3.':j(a.b10,L('b12'))],
 ['GLP-1 Medication',a.c3==='Yes'?'Yes: '+L('c3_n'):a.c3||''],
