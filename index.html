@@ -437,6 +437,12 @@ html.mac header .c{font-weight:300!important}
 .ql>span{flex:1;min-width:0}
 .q:has(.ql b:not(:empty))>:not(.ql){margin-left:30px!important;width:calc(100% - 30px)}
 .q:has(.ql b:not(:empty))>.pills{width:auto!important}
+/* ===== Summary rows: same size as normal pills ===== */
+.sum .sr{min-height:40px!important;padding:0 4px 0 18px!important;border-radius:20px!important;font-size:14.5px!important;align-items:flex-start!important;gap:10px!important}
+.sum .sr span{padding:9px 0!important;line-height:1.35;font-size:14.5px}
+.sum .sr span.tr{padding:0!important;margin:9px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.sum .sr .cb{width:32px!important;height:32px!important;margin-top:4px}
+.sum .sr .cb svg{width:16px;height:16px}
 </style></head>
 <body>
 <header><div class="hl"><button type="button" class="lg" id="lg" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/><path d="M3.5 12.5h4l1.6-3 2.4 6 1.8-3h7.2"/></svg></button><div class="ht"><h1>NUYU Health Client Intake V2</h1><div class="c" id="miss" title="Go to missed question" style="cursor:pointer"><span id="cnt">0 of 0 answered</span></div></div></div>
@@ -606,7 +612,7 @@ const rows=[
 ['Goals',j(L('h1'),L('h2'))],
 ['Doctor Follow-ups Given',j(L('i2'),L('i1')&&'Doctor has seen list: '+L('i1'),a.i3&&'Said aloud to the client')],
 ['Question Notes',Object.keys(a).filter(k=>k.endsWith('_n')&&a[k]).map(k=>{const i=els.find(x=>x.id===k.slice(0,-2));const q=i?(typeof i.q==='function'?i.q():i.q):k;return q.slice(0,60)+': '+a[k]}).join('\n')]];
-document.getElementById('sum').innerHTML=rows.map((r,n)=>'<div class="sc"><b>'+r[0]+'</b><div class="sr"><span>'+(r[1]?r[1].replace(/[&<]/g,c=>c=='&'?'&amp;':'&lt;'):'--')+'</span><button type="button" class="cb" data-n="'+n+'" title="Copy" aria-label="Copy '+r[0]+'">'+CI+'</button></div></div>').join('');window._rows=rows}
+document.getElementById('sum').innerHTML=rows.map((r,n)=>'<div class="sc"><b>'+r[0]+'</b><div class="sr"><span'+(r[0]==='Call Transcript'?' class="tr"':'')+'>'+(r[1]?r[1].replace(/[&<]/g,c=>c=='&'?'&amp;':'&lt;'):'--')+'</span><button type="button" class="cb" data-n="'+n+'" title="Copy" aria-label="Copy '+r[0]+'">'+CI+'</button></div></div>').join('');window._rows=rows}
 
 miss.onclick=()=>{const i=els.find(i=>(i.l||i.t==='k')&&vis(i)&&!i.opt&&!done(i));if(i){i.d.classList.add('miss');i.d.scrollIntoView({behavior:'smooth',block:'center'})}};
 let ask=0;clr.onclick=()=>{if(!ask){ask=1;clr.textContent='Tap again to clear all';setTimeout(()=>{ask=0;clr.textContent='Clear'},3000);return}Object.keys(a).forEach(k=>delete a[k]);els.forEach(i=>{if(i.e)i.e.value='';if(i.nt)i.nt.value=''});ask=0;clr.textContent='Clear';ref()};
