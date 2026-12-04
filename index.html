@@ -690,13 +690,13 @@ if(sc.id==='PRE'||sc.id==='A'){
     c.ls.forEach((t,m)=>put(t,c.x+pad,yy+10+m*13.5+9.5,10,'normal',WC));c.as.forEach((t,m)=>put(t,c.x+pad+LWa,yy+10+m*13.5+9.5,10,'normal',c.v?WC:[140,155,165]))});y+=h+8})}
 }else{
  const used=new Set();items.forEach((i,ix)=>{if(i.t==='w'||i.t==='x'||used.has(i))return;
-  if(i.t==='h'){if(gseg){closeG(y);gseg=null;GI=0;y+=8}need(110);y+=2;const yy=y;gseg={top:yy,hex};add(()=>{fc(rgb(hex));doc.roundedRect(M+12,yy,CW-24,22,11,11,'F')});put(i.q.toUpperCase(),M+28,yy+14.5,8.5,'bold',[255,255,255],{charSpace:.8});y+=22+10;GI=10;return}
+  if(i.t==='h'){if(gseg){closeG(y);gseg=null;GI=0;y+=8}need(120);y+=2;const yy=y;gseg={top:yy,hex};add(()=>{fc(rgb(hex));doc.roundedRect(M+12,yy,CW-24,36,14,14,'F');doc.rect(M+12,yy+18,CW-24,18,'F')});put(i.q.toUpperCase(),M+34,yy+22.5,11,'normal',lt(hex,.88),{charSpace:1});y+=36+10;GI=10;return}
   if(i.t==='c'){return;const ls=wrap('Recorded: '+i.q,9.5,'italic',CW-24-24),h=ls.length*13+14;need(h+6);const yy=y;add(()=>{fc([227,246,236]);dc([120,190,155]);doc.setLineWidth(.7);doc.roundedRect(M+12,yy,CW-24,h,Math.min(h/2,14),Math.min(h/2,14),'FD')});ls.forEach((t,m)=>put(t,M+24,yy+7+m*13+9,9.5,'italic',[27,107,67]));y+=h+8;return}
   const lab=typeof i.q==='function'?i.q():i.q;const nn=i.t==='k'||i.nonum?0:++n;const v=i.t==='k'?(a[i.id]?'Yes':'No'):Lg(i.id);let ext=null;const nx2=items[ix+1];if(i.t!=='k'&&nx2&&nx2.t==='k'){used.add(nx2);ext={lab:(typeof nx2.q==='function'?nx2.q():nx2.q)+':',v:a[nx2.id]?'Yes':'No'}}card(hex,nn,lab,[v,a[i.id+'_n']].filter(Boolean).join(' - '),null,ext)});if(gseg){closeG(y);gseg=null;GI=0;y+=8}}
 y+=2;closeSeg(y+6);seg=null;y+=22});
 for(let p=0;p<=P;p++){if(p>0)doc.addPage();fc([255,255,255]);doc.rect(0,0,W,H,'F');
  segs[p].forEach(sg=>{fc(mx(sg.hex,.07));dc(mx(sg.hex,.5));doc.setLineWidth(1.2);doc.roundedRect(M,sg.top,CW,sg.bot-sg.top,25,25,'FD')});
- gsegs[p].forEach(g=>{fc(mx(g.hex,.05));dc(mx(g.hex,.45));doc.setLineWidth(.9);doc.roundedRect(M+12,g.top,CW-24,g.bot-g.top,11,11,'FD')});
+ gsegs[p].forEach(g=>{fc(mx(g.hex,.05));dc(mx(g.hex,.45));doc.setLineWidth(.9);doc.roundedRect(M+12,g.top,CW-24,g.bot-g.top,14,14,'FD')});
  ops[p].forEach(f=>f())}
 return doc};
 const save=()=>{const n=fname();if(!window.jspdf){document.title=n;window.print();return}
