@@ -703,31 +703,31 @@ while(rows.length){const av=H-M-y-2*pad;let take=[],s=0;for(const r of rows){if(
 if(!take.length){np();continue}rows.splice(0,take.length);const h=2*pad+s,yy=y;
 add(()=>{fc(mx(hex,.22));dc(mx(hex,.85));doc.setLineWidth(.8);doc.roundedRect(x,yy,cw,h,Math.min(h/2,20),Math.min(h/2,20),'FD')});
 let cy=yy+pad;take.forEach(r=>{cy+=(r.gap||0);if(r.num)put(num+'.',x+pad,cy+r.s*.95,10,'bold',mx(hex,.95,[0,0,0]));put(r.t,x+pad+r.x,cy+r.s*.95,r.s,r.st,r.c);cy+=r.lh});
-y+=h;if(rows.length)np()}y+=6};
+y+=h;if(rows.length)np()}y+=5};
 S.forEach((sc,k)=>{const items=sc.it.filter(vis);if(!items.length)return;need(130);const hex=COL[k%COL.length][0],OC=rgb(COL[k%COL.length][1]);seg={top:y,hex};const yy=y;
 add(()=>{fc(rgb(hex));doc.roundedRect(M+.6,yy+.6,CW-1.2,56,25,25,'F');fc(mx(hex,.12));doc.rect(M+.6,yy+38.6,CW-1.2,20,'F');const cx=M+24,cy=yy+19.3;fc(lt(hex,.14));doc.circle(cx,cy,9,'F');fc(lt(hex,.28));doc.circle(cx,cy,6.5,'F');fc(lt(hex,.45));doc.circle(cx,cy,4.4,'F');fc(lt(hex,.7));doc.circle(cx,cy,2.6,'F')});
 const HC=lt(hex,.88);doc.setFont('helvetica','normal');doc.setFontSize(11);const HN=sc.n.toUpperCase(),HT=sc.h.toUpperCase(),w1=doc.getTextWidth(HN)+HN.length*1;
-put(HN,M+44,yy+23.5,11,'normal',HC,{charSpace:1});put('|',M+44+w1+8,yy+23.5,11,'normal',HC);put(HT,M+44+w1+20,yy+23.5,11,'normal',HC,{charSpace:1});y+=38+12;
+put(HN,M+44,yy+23.5,11,'normal',HC,{charSpace:1});put('|',M+44+w1+8,yy+23.5,11,'normal',HC);put(HT,M+44+w1+20,yy+23.5,11,'normal',HC,{charSpace:1});y+=38+8;
 let n=0;
 if(sc.id==='PRE'||sc.id==='A'){
  const qs=items.filter(i=>!['w','x','h','c'].includes(i.t));let first=1;
  const rowH=(ls,ahs)=>Math.max(ls,ahs)*13.5+16;
- if(sc.id==='PRE'){const cx=M+12,cw=CW-24,pad=7,LW=cw-2*pad-132;qs.forEach(i=>{n++;const lab=typeof i.q==='function'?i.q():i.q;const ql=wrap(n+'.  '+lab,10,'normal',LW),al=wrap(Lg(i.id)||'--',10,'normal',108);const h=Math.max(ql.length*13.5,al.length*13.5)+2*pad;need(h+6);const yy=y;
+ if(sc.id==='PRE'){const cx=M+12,cw=CW-24,pad=7,LW=cw-2*pad-132;qs.forEach(i=>{n++;const lab=typeof i.q==='function'?i.q():i.q;const ql=wrap(n+'.  '+lab,10,'normal',LW),al=wrap(Lg(i.id)||'--',10,'normal',108);const h=Math.max(ql.length*13.5,al.length*13.5)+2*pad;need(h+4);const yy=y;
   add(()=>{fc(mx(hex,.22));dc(mx(hex,.85));doc.setLineWidth(.8);doc.roundedRect(cx,yy,cw,h,Math.min(h/2,22),Math.min(h/2,22),'FD')});
-  const WC=DK;ql.forEach((t,m)=>put(t,cx+pad+2,yy+pad+m*13.5+9.5,10,'normal',WC));put(':',cx+pad+LW+8,yy+pad+9.5,10,'normal',WC);al.forEach((t,m)=>put(t,cx+pad+LW+22,yy+pad+m*13.5+9.5,10,'normal',Lg(i.id)?WC:[140,155,165]));y+=h+6})}
+  const WC=DK;ql.forEach((t,m)=>put(t,cx+pad+2,yy+pad+m*13.5+9.5,10,'normal',WC));put(':',cx+pad+LW+8,yy+pad+9.5,10,'normal',WC);al.forEach((t,m)=>put(t,cx+pad+LW+22,yy+pad+m*13.5+9.5,10,'normal',Lg(i.id)?WC:[140,155,165]));y+=h+4})}
  else{const short={a1:'Recording Consent:',a2:'Full Name:',a3:'Email Address:',a4:'Date of Birth:',a5:'Biological Sex:',a6:'Height:',a7:'Current Weight:',a8:'Time Zone:',a9:'Phone Number:'};
   const cx=M+12,cw=CW-24,pad=12,gap=8,hw=(cw-gap)/2,LWa=96;const WC=DK;
   const cell=(id,x,rw)=>{const v=id==='a4'?dobFmt(Lg(id)):Lg(id);const aw=rw-2*pad-LWa;return{id,x,rw,v,ls:wrap(short[id],10,'normal',LWa-6),as:wrap(v||'--',10,'normal',aw)}};
   const rowsA=[[cell('a1',cx,cw)],[cell('a2',cx,hw),cell('a3',cx+hw+gap,hw)],[cell('a4',cx,hw),cell('a5',cx+hw+gap,hw)],[cell('a6',cx,hw),cell('a7',cx+hw+gap,hw)],[cell('a8',cx,hw),cell('a9',cx+hw+gap,hw)]];
-  rowsA.forEach(r=>{const h=Math.max(...r.map(c=>Math.max(c.ls.length,c.as.length)))*13.5+14;need(h+6);const yy=y;
+  rowsA.forEach(r=>{const h=Math.max(...r.map(c=>Math.max(c.ls.length,c.as.length)))*13.5+14;need(h+4);const yy=y;
    r.forEach(c=>{add(()=>{fc(mx(hex,.22));dc(mx(hex,.85));doc.setLineWidth(.8);doc.roundedRect(c.x,yy,c.rw,h,Math.min(h/2,22),Math.min(h/2,22),'FD')});
-    c.ls.forEach((t,m)=>put(t,c.x+pad,yy+7+m*13.5+9.5,10,'normal',WC));c.as.forEach((t,m)=>put(t,c.x+pad+LWa,yy+7+m*13.5+9.5,10,'normal',c.v?WC:[140,155,165]))});y+=h+6})}
+    c.ls.forEach((t,m)=>put(t,c.x+pad,yy+7+m*13.5+9.5,10,'normal',WC));c.as.forEach((t,m)=>put(t,c.x+pad+LWa,yy+7+m*13.5+9.5,10,'normal',c.v?WC:[140,155,165]))});y+=h+4})}
 }else{
  const used=new Set();items.forEach((i,ix)=>{if(i.t==='w'||i.t==='x'||used.has(i))return;
-  if(i.t==='h'){if(gseg){closeG(y);gseg=null;GI=0;y+=8}need(120);y+=2;const yy=y;gseg={top:yy,hex};add(()=>{fc(rgb(hex));doc.roundedRect(M+12,yy,CW-24,36,14,14,'F');doc.rect(M+12,yy+18,CW-24,18,'F')});put(i.q.toUpperCase(),M+34,yy+22.5,11,'normal',lt(hex,.88),{charSpace:1});y+=36+10;GI=10;return}
-  if(i.t==='c'){return;const ls=wrap('Recorded: '+i.q,9.5,'italic',CW-24-24),h=ls.length*13+14;need(h+6);const yy=y;add(()=>{fc([227,246,236]);dc([120,190,155]);doc.setLineWidth(.7);doc.roundedRect(M+12,yy,CW-24,h,Math.min(h/2,14),Math.min(h/2,14),'FD')});ls.forEach((t,m)=>put(t,M+24,yy+7+m*13+9,9.5,'italic',[27,107,67]));y+=h+8;return}
+  if(i.t==='h'){if(gseg){closeG(y);gseg=null;GI=0;y+=8}need(120);y+=0;const yy=y;gseg={top:yy,hex};add(()=>{fc(rgb(hex));doc.roundedRect(M+12,yy,CW-24,36,14,14,'F');doc.rect(M+12,yy+18,CW-24,18,'F')});put(i.q.toUpperCase(),M+34,yy+22.5,11,'normal',lt(hex,.88),{charSpace:1});y+=36+8;GI=10;return}
+  if(i.t==='c'){return;const ls=wrap('Recorded: '+i.q,9.5,'italic',CW-24-24),h=ls.length*13+14;need(h+4);const yy=y;add(()=>{fc([227,246,236]);dc([120,190,155]);doc.setLineWidth(.7);doc.roundedRect(M+12,yy,CW-24,h,Math.min(h/2,14),Math.min(h/2,14),'FD')});ls.forEach((t,m)=>put(t,M+24,yy+7+m*13+9,9.5,'italic',[27,107,67]));y+=h+8;return}
   const lab=typeof i.q==='function'?i.q():i.q;const nn=i.t==='k'||i.nonum?0:++n;const v=i.t==='k'?(a[i.id]?'Yes':'No'):Lg(i.id);let ext=null;const nx2=items[ix+1];if(i.t!=='k'&&nx2&&nx2.t==='k'){used.add(nx2);ext={lab:(typeof nx2.q==='function'?nx2.q():nx2.q)+':',v:a[nx2.id]?'Yes':'No'}}card(hex,nn,lab,[v,a[i.id+'_n']].filter(Boolean).join(' - '),null,ext)});if(gseg){closeG(y);gseg=null;GI=0;y+=8}}
-y+=2;closeSeg(y+6);seg=null;y+=22});
+y+=0;closeSeg(y+6);seg=null;y+=16});
 for(let p=0;p<=P;p++){if(p>0)doc.addPage();fc([255,255,255]);doc.rect(0,0,W,H,'F');
  segs[p].forEach(sg=>{fc(mx(sg.hex,.12));dc(mx(sg.hex,.95));doc.setLineWidth(1.6);doc.roundedRect(M,sg.top,CW,sg.bot-sg.top,25,25,'FD')});
  gsegs[p].forEach(g=>{fc(mx(g.hex,.08));dc(mx(g.hex,.8));doc.setLineWidth(1.1);doc.roundedRect(M+12,g.top,CW-24,g.bot-g.top,14,14,'FD')});
