@@ -575,7 +575,7 @@ A('b29','Other symptoms the client mentioned during the call',{opt:1})]},
 {t:'w',show:()=>true,q:'"I need to know what you\'re taking so your coach has the full picture. I won\'t be advising you on any of it."'},
 A('c1','What do you take day to day? Prescriptions, vitamins, supplements, anything over the counter.'),
 {t:'w',show:()=>true,q:'Spell names back. If they sent a photo or list ahead, read it back and ask "is that still right?" instead of asking from scratch.'},
-P('c3','Anything for weight loss, like Ozempic or Mounjaro? From a doctor or anywhere else?',YN),
+P('c3','Are you taking any weight-loss medication right now? Ask by brand: Ozempic, Wegovy, Mounjaro, Zepbound, or anything similar, from any source.',YN),
 {t:'w',show:()=>true,q:'Yes or No. If they already said it in the first question, mark Yes and do not ask.'},
 T('c4','Which one, and since when?',{show:()=>a.c3==='Yes'})]},
 {id:'D',n:'SECTION D',h:'Physical capacity',it:[
