@@ -560,7 +560,7 @@ C('B3','No falls, unsteadiness or fear of falling reported.',()=>a.b17==='No'),
 H('Ongoing conditions'),
 P('b20','Are you managing any ongoing medical conditions? For example diabetes or prediabetes, anything with your kidneys or thyroid, a neurological condition such as MS (multiple sclerosis), Parkinson\'s or neuropathy, or cancer treatment. (Name the examples out loud.)',YNN),
 C('B4','No ongoing medical conditions reported.',()=>a.b20==='No'),
-P('b21','Any diabetes or prediabetes?',YNN,{show:()=>a.b20&&a.b20!=='No'}),
+P('b21','Do you have diabetes or prediabetes?',YNN,{show:()=>a.b20&&a.b20!=='No',sub:'Notes (optional)',subAny:2}),
 M('b32','Is it being managed by diet or medication? (choose one or both)',['Diet','Medication'],{show:()=>a.b20&&a.b20!=='No'&&a.b21==='Yes'}),
 P('b33','Is insulin part of it?',['Yes','No'],{show:()=>a.b20&&a.b20!=='No'&&a.b21==='Yes'&&(a.b32||[]).includes('Medication')}),
 P('b22','Any thyroid condition?',YNN,{show:()=>a.b20&&a.b20!=='No'}),
@@ -657,7 +657,7 @@ function ref(){syncTz();let tot=0,ok=0;
 S.forEach(s=>{let n=0;s.it.forEach(i=>{const v=vis(i);i.d.classList.toggle('hide',!v);if(v&&i.t==='k'){tot++;if(a[i.id])ok++;i.d.classList.remove('miss');i.cb.checked=!!a[i.id]}if(!v||!i.l)return;n++;
 i.l.firstChild.textContent=i.nonum?'':n+'.';i.l.lastChild.textContent=typeof i.q==='function'?i.q():i.q;i.d.classList.remove('miss');
 if(!i.opt){tot++;if(done(i))ok++}
-if(i.rv)i.rv.textContent=a[i.id]?'Answer: '+rgd(i.id,a[i.id]):'';if(i.w)[...i.w.children].forEach(b=>b.classList.toggle('on',i.rg?(a[i.id]?String(a[i.id]).split('-'):[]).includes(b.textContent):i.t==='p'?a[i.id]===b.textContent:(a[i.id]||[]).includes(b.textContent)));if(i.nt){let has=Array.isArray(a[i.id])?a[i.id].length>0:a[i.id]!==undefined;if(i.nn0&&a[i.id]==='No')has=false;const showN=i.sub?(i.subAny?(a[i.id]&&a[i.id]!=='No'):a[i.id]==='Yes'):has&&!(FU[i.id]&&FU[i.id]());i.nt.classList.toggle('hide',!showN);if(!showN){delete a[i.id+'_n'];i.nt.value=''}}if(i.ns)['d','t','z'].forEach((k,j)=>{if(a[i.id+k]===undefined&&i.ns[j].value)i.ns[j].value=''});})});
+if(i.rv)i.rv.textContent=a[i.id]?'Answer: '+rgd(i.id,a[i.id]):'';if(i.w)[...i.w.children].forEach(b=>b.classList.toggle('on',i.rg?(a[i.id]?String(a[i.id]).split('-'):[]).includes(b.textContent):i.t==='p'?a[i.id]===b.textContent:(a[i.id]||[]).includes(b.textContent)));if(i.nt){let has=Array.isArray(a[i.id])?a[i.id].length>0:a[i.id]!==undefined;if(i.nn0&&a[i.id]==='No')has=false;const showN=i.sub?(i.subAny?(i.subAny===2?a[i.id]!==undefined:(a[i.id]&&a[i.id]!=='No')):a[i.id]==='Yes'):has&&!(FU[i.id]&&FU[i.id]());i.nt.classList.toggle('hide',!showN);if(!showN){delete a[i.id+'_n'];i.nt.value=''}}if(i.ns)['d','t','z'].forEach((k,j)=>{if(a[i.id+k]===undefined&&i.ns[j].value)i.ns[j].value=''});})});
 document.querySelectorAll('textarea.auto').forEach(fit);cnt.textContent=ok+' of '+tot+' answered';{const mq=els.find(x=>x.t==='x');if(mq){const lf=tot-ok;if(lf>0){mq.mq.innerHTML=lf+' left to answer. <a href="#" id="gm">Go to missed question</a>';mq.mq.firstChild;const g=mq.mq.querySelector('#gm');g.onclick=e=>{e.preventDefault();miss.onclick()}}else mq.mq.textContent='All questions answered.'}}while(bar.children.length<tot)bar.appendChild(document.createElement('i'));while(bar.children.length>tot)bar.lastChild.remove();[...bar.children].forEach((d,n)=>d.classList.toggle('on',n<ok));sum()}
 const L=id=>Array.isArray(a[id])?a[id].join(', '):(a[id]||'');
 const j=(...p)=>p.filter(Boolean).join('; ');
