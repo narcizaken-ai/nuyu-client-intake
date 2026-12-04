@@ -538,7 +538,7 @@ P('b2','Has a doctor ever treated you for anything to do with your heart, your b
 C('B1','No cardiac symptoms or history reported.',()=>closed('b1','b2')),
 P('b3','Any heart flutters, racing, or a rhythm problem not managed by a doctor?',YNN,{show:()=>open('b1','b2')}),
 P('b4','Any heart event, procedure or hospital stay in the last six months?',YNN,{show:()=>open('b1','b2')}),
-P('b5','Blood pressure?',['Controlled on medication','Controlled without medication','Not controlled','Not treated'],{show:()=>open('b1','b2')}),
+P('b5','How would you describe your blood pressure right now?',['Controlled on medication','Controlled without medication','Not controlled','Not treated'],{show:()=>open('b1','b2')}),
 P('b6','Are you on a blood thinner?',YNN,{show:()=>open('b1','b2')}),
 P('b7','Any new swelling, calf pain or breathlessness?',YNN,{show:()=>open('b1','b2')&&a.b6==='Yes'}),
 P('b8','Any blood clot, DVT (deep vein thrombosis) or PE (pulmonary embolism) in the last six months?',YNN,{show:()=>open('b1','b2')}),
