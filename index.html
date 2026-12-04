@@ -448,6 +448,22 @@ html.mac header .c{font-weight:300!important}
 .sum .sr .cb svg{width:14px;height:14px}
 .sum .sr .cb:hover{transform:scale(1.1);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 32%,transparent),0 0 12px 4px color-mix(in srgb,var(--ac) 55%,transparent),0 0 24px 8px color-mix(in srgb,var(--ac) 25%,transparent)}
 .sum .sr .cb.done{box-shadow:0 0 0 3px rgba(44,198,192,.3),0 0 12px 4px rgba(44,198,192,.45)}
+/* ===== Pop colors v2 ===== */
+:root[data-theme="light"] section{background:color-mix(in srgb,var(--ac) 12%,#fff)!important;border:1.5px solid color-mix(in srgb,var(--ac) 80%,#fff)!important;box-shadow:0 10px 30px color-mix(in srgb,var(--ac) 28%,transparent)}
+:root[data-theme="light"] .grp{background:color-mix(in srgb,var(--ac) 9%,#fff)!important;border-color:color-mix(in srgb,var(--ac) 75%,#fff)!important}
+:root[data-theme="light"] .grp>.t{background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 70%,#000))!important;color:#fff!important}
+:root[data-theme="light"] .q{background:color-mix(in srgb,var(--ac) 26%,#fff)!important;border:1.5px solid color-mix(in srgb,var(--ac) 85%,#fff)!important}
+:root[data-theme="light"] .ql b{color:color-mix(in srgb,var(--ac) 88%,#000)!important}
+:root[data-theme="light"] .pills button{border:1.8px solid var(--ac)!important}
+:root[data-theme="light"] .pills button:hover{background:color-mix(in srgb,var(--ac) 35%,#fff)!important}
+:root[data-theme="light"] .pills button.on{background:var(--ac)!important;color:#fff!important;border-color:var(--ac)!important}
+:root[data-theme="light"] input,:root[data-theme="light"] textarea{border:1.8px solid var(--ac)!important}
+:root:not([data-theme="light"]) section{box-shadow:0 10px 34px color-mix(in srgb,var(--ac) 30%,transparent);border:1.5px solid color-mix(in srgb,var(--ac) 70%,#10161c)!important}
+:root:not([data-theme="light"]) .q{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 38%,#10161c),color-mix(in srgb,var(--ac) 24%,#10161c))!important;border:1.5px solid color-mix(in srgb,var(--ac) 90%,#10161c)!important}
+:root:not([data-theme="light"]) .grp>.t{background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 55%,#10161c),color-mix(in srgb,var(--ac) 30%,#10161c))!important;color:#fff!important}
+:root:not([data-theme="light"]) .pills button{border:1.8px solid var(--ac)!important}
+:root:not([data-theme="light"]) .pills button.on{background:var(--ac)!important;color:#fff!important}
+:root:not([data-theme="light"]) .ql b{color:color-mix(in srgb,var(--ac) 50%,#fff)!important}
 </style></head>
 <body>
 <header><div class="hl"><button type="button" class="lg" id="lg" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/><path d="M3.5 12.5h4l1.6-3 2.4 6 1.8-3h7.2"/></svg></button><div class="ht"><h1>NUYU Health Client Intake V2</h1><div class="c" id="miss" title="Go to missed question" style="cursor:pointer"><span id="cnt">0 of 0 answered</span></div></div></div>
