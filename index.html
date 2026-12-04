@@ -517,7 +517,7 @@ html.mac input::placeholder,html.mac textarea::placeholder{-webkit-text-stroke:0
 const YN=['Yes','No'],YNN=['Yes','No','Not sure'],a={};
 const open=(...g)=>g.some(x=>a[x]&&a[x]!=='No');
 const closed=(...g)=>g.every(x=>a[x]==='No');
-const rgd=(id,v)=>{if(!v)return '';v=String(v);if(id==='e6')return v+(v==='1'?' time':' times')+' a week';if(id==='e7')return v+' mins at a time';return v};
+const rgd=(id,v)=>{if(!v)return '';v=String(v);if(id==='e6')return v+(v==='1'?' time':' times')+' a week';if(id==='e7')return v+' mins at a time';if(id==='d3')return v+' mins';return v};
 const cooks=()=>a.f3==='Me'||a.f3==='Shared';
 const P=(id,q,o,x={})=>({id,q,t:'p',o,...x}),T=(id,q,x={})=>({id,q,t:'i',...x}),A=(id,q,x={})=>({id,q,t:'a',...x}),M=(id,q,o,x={})=>({id,q,t:'m',o,...x});
 const K=(id,q)=>({id,q,t:'k'}),N=(id,q)=>({id,q,t:'n'}),H=(s)=>({t:'h',q:s}),C=(k,txt,show)=>({t:'c',id:k,q:txt,show});
@@ -584,7 +584,7 @@ P('c3','Are you taking any weight-loss medication right now? Ask by brand: Ozemp
 {id:'D',n:'SECTION D',h:'Physical capacity',it:[
 P('d1','Can you get down onto the floor and back up on your own? (Hesitation is not a yes.)',['Yes','No','Only with help','Not sure']),
 P('d2','Can you climb a flight of stairs without stopping to rest?',YNN),
-P('d3','How long can you walk comfortably before you need a break?',['5 min','10 min','15 min','20 min','30 min','45 min','60+ min']),
+P('d3','How long can you walk comfortably before you need a break? (choose 2 options as a range)',['5','10','15','20','30','45','60+'],{rg:1}),
 P('d4','When you\'re standing and moving around, do you like to have something to hold onto?',['Does not need support','Prefers support','Needs support']),
 P('d5','Does heat make you feel noticeably worse?',YNN),
 P('d6','Any pain you\'re dealing with day to day?',YNN),
