@@ -499,6 +499,17 @@ html.mac input::placeholder,html.mac textarea::placeholder{-webkit-text-stroke:0
 :root:not([data-theme="light"]) .rgv{color:color-mix(in srgb,var(--ac) 55%,#fff)}
 /* ===== Confirm checkbox lines up with the option pills ===== */
 .q.k label{margin-left:26px}
+
+/* Paste client info dialog: centered, modern, pill buttons */
+#dl{max-width:480px;padding:28px 26px 24px;text-align:center}
+#dl .pdi{width:54px;height:54px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#00B8F0,#0089b3);box-shadow:0 8px 22px rgba(0,184,240,.35)}
+#dl h3{text-align:center;font-size:21px;font-weight:600;margin:0 0 6px}
+#dl .hint{text-align:center;max-width:380px;margin:0 auto 14px;line-height:1.5;font-size:13.5px}
+#dl textarea{text-align:left;border-radius:16px;padding:14px 16px;min-height:150px;margin:0;background:color-mix(in srgb,var(--ac,#00B8F0) 7%,transparent);border:1.5px solid color-mix(in srgb,var(--ac,#00B8F0) 45%,transparent);box-shadow:none}
+#dl textarea:focus{outline:0;border-color:var(--ac,#00B8F0);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac,#00B8F0) 18%,transparent)}
+#dl .pdb{display:flex;justify-content:center;gap:12px;margin-top:20px}
+#dl .pdb .btn.g{border:1.5px solid color-mix(in srgb,var(--ac,#00B8F0) 55%,transparent);background:transparent;color:var(--tx)}
+#dl .pdb .btn{margin:0;border-radius:999px;min-width:140px;padding:12px 24px}
 </style></head>
 <body>
 <header><div class="hl"><button type="button" class="lg" id="lg" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/><path d="M3.5 12.5h4l1.6-3 2.4 6 1.8-3h7.2"/></svg></button><div class="ht"><h1>NUYU Health Client Intake V2</h1><div class="c" id="miss" title="Go to missed question" style="cursor:pointer"><span id="cnt">0 of 0 answered</span></div></div></div>
@@ -511,7 +522,7 @@ html.mac input::placeholder,html.mac textarea::placeholder{-webkit-text-stroke:0
 <div class="sum" id="sum"></div>
 </section>
 </main>
-<dialog id="dl"><h3 style="margin-top:0">Paste client info</h3><p class="hint">Paste the client's info in any format. Name, phone, email, date of birth and time zone (US and Canada, from the address or area code) are filled in automatically.</p><textarea id="pt" style="min-height:150px"></textarea><p><button class="btn" id="fill">Fill Section A</button><button class="btn g" id="cx">Cancel</button></p></dialog>
+<dialog id="dl"><div class="pdi"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M9 13h6M9 17h4"/></svg></div><h3 style="margin-top:0">Paste client info</h3><p class="hint">Paste the client's info in any format. Name, phone, email, date of birth and time zone (US and Canada, from the address or area code) are filled in automatically.</p><textarea id="pt" style="min-height:150px"></textarea><div class="pdb"><button class="btn" id="fill">Fill Section A</button><button class="btn g" id="cx">Cancel</button></div></dialog>
 <dialog id="sd"><div class="sdi" id="sdi"></div><h3 id="sdt">Your PDF is ready</h3><div class="fn" id="sdn"></div><p id="sdm"></p><button type="button" class="btn" id="sdok">OK</button></dialog>
 <script>
 const YN=['Yes','No'],YNN=['Yes','No','Not sure'],a={};
