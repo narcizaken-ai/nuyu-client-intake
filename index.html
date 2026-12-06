@@ -713,7 +713,7 @@ const ac=ph&&ph.slice(1,4),za=ac&&zAC[ac];
 if(st&&(!za||!SPLIT.includes(st)))return{z:zST[st],s:'the address ('+st+')'};
 if(za)return{z:za,s:'area code '+ac};return null}
 const EM=/[\w.+\-]+@[\w\-]+(?:\.[\w\-]+)+/g;
-fill.onclick=()=>{const t=pt.value.replace(/\r/g,'');const set=(id,v)=>{if(!v)return;a[id]=v;const i=els.find(x=>x.id===id);if(i&&i.e)i.e.value=v};
+fill.onclick=()=>{const LB=/^(contact name|full name|client name|name|phone( number)?|mobile( number)?|cell( phone)?|tel(ephone)?|e-?mail( address)?|date of birth|birth ?date|dob|time ?zone|tz|sex|gender|height|weight):?$/i;const ls=pt.value.replace(/\r/g,'').split('\n').map(x=>x.trim()).filter(Boolean),out=[];for(let j=0;j<ls.length;j++){const l=ls[j];if(LB.test(l)&&ls[j+1]&&!LB.test(ls[j+1])){out.push(l.replace(/:$/,'')+': '+ls[j+1]);j++}else out.push(l)}const t=out.join('\n');const set=(id,v)=>{if(!v)return;a[id]=v;const i=els.find(x=>x.id===id);if(i&&i.e)i.e.value=v};
 const L2={};t.split('\n').forEach(l=>{const k=l.indexOf(':');if(k>0){const v=l.slice(k+1).trim();if(v)L2[l.slice(0,k).toLowerCase()]=v}});
 const pick=re=>{for(const k in L2)if(re.test(k))return L2[k]};
 const em=(t.match(EM)||[])[0];let r=t.replace(EM,' ');
