@@ -554,8 +554,8 @@ P('p2','Record details pulled from the booking and sales record?',YN),
 P('p3','Medication and supplement list received from the client before the call?',YN)]},
 {id:'A',n:'SECTION A',h:'Confirm & frame',it:[
 P('a1','Is it alright to record the call, and is now still a good time?',YN),
-T('a2','Full name (confirm spelling)'),T('a3','Email address (read back one character at a time; must match the NUYU app account exactly)'),T('a4','Date of birth'),
-P('a5','Biological sex',['Female','Male']),T('a6','Height'),T('a7','Current weight'),T('a9','Best phone number'),T('a8',()=>'Time zone (do not assume from area code)'+(a.tzSrc?' — Suggested from '+a.tzSrc+'. Confirm with the client.':''))]},
+{t:'w',show:()=>true,q:'Confirm spelling and read back one character at a time; must match the NUYU app account exactly.'},T('a2','Full name'),T('a3','Email address'),T('a4','Date of birth'),
+P('a5','Biological sex',['Female','Male']),T('a6','Height'),T('a7','Current weight'),{t:'w',show:()=>true,q:'Do not assume from area code, always check with the client.'},T('a9','Best phone number'),T('a8',()=>'Time zone'+(a.tzSrc?' — Suggested from '+a.tzSrc+'. Confirm with the client.':''))]},
 {id:'B',n:'SECTION B',h:'Health & safety',it:[
 H('Heart, breathing and circulation'),
 P('b1','Do you ever get chest pain, pressure or tightness, unusual shortness of breath, dizziness or lightheadedness, whether you are active or just sitting?',YNN),
@@ -729,11 +729,12 @@ if(dob)r=r.replace(dob,' ');
 const pm=(pick(/phone|mobile|cell|tel/)||r).match(/(?:\+?1[\s.\-]?)?\(?([2-9]\d{2})\)?[\s.\-]?([2-9]\d{2})[\s.\-]?(\d{4})/);
 const ph=pm?'('+pm[1]+') '+pm[2]+'-'+pm[3]:'';
 let nm=pick(/name/);if(!nm)nm=t.split('\n').map(l=>l.trim()).find(l=>/^[A-Za-z][A-Za-z'.\- ]{2,}$/.test(l)&&l.includes(' '))||'';
-set('a2',nameFmt(nm));set('a3',em||pick(/e-?mail/));set('a4',dob);set('a9',ph);
+set('a2',nameFmt(nm));set('a3',em||pick(/e-?mail/));set('a4',dob);set('a9',ph?'+1 '+ph:'');
 const sx=pick(/sex|gender/);if(sx)a.a5=/^m/i.test(sx)?'Male':/^f/i.test(sx)?'Female':a.a5;
 set('a6',pick(/height/));set('a7',pick(/weight/));
 let tz=pick(/time ?zone|tz/);if(tz)delete a.tzSrc;else{const f=tzFind(r,ph);if(f){tz=ZN[f.z];a.tzSrc=f.s;const sm=f.s.match(/\(([A-Z]{2})\)/),CP='AB BC MB NB NL NS NT NU ON PE QC SK YT',CA=' 204 226 236 249 250 257 263 289 306 343 354 365 367 368 382 403 416 418 428 431 437 438 450 468 474 506 514 519 548 579 581 584 587 604 613 639 647 672 683 705 709 742 753 778 780 782 807 819 825 867 873 879 902 905 942 ',ca=sm?CP.split(' ').includes(sm[1]):CA.includes(' '+ph.slice(1,4)+' ');tz+=', '+(ca?'Canada':'United States')}}
 set('a8',tz);dl.close();ref()};
+{const fp=els.find(x=>x.id==='a9');if(fp&&fp.e)fp.e.addEventListener('blur',()=>{const d=fp.e.value.replace(/\D/g,''),m=d.match(/^1?([2-9]\d{2})([2-9]\d{2})(\d{4})$/);if(m){fp.e.value='+1 ('+m[1]+') '+m[2]+'-'+m[3];fp.e.dispatchEvent(new Event('input',{bubbles:true}))}})}
 let ask2=0;clr.onclick=()=>{if(!ask2){ask2=1;clr.classList.add('ask');clr.title='Tap again to clear all';setTimeout(()=>{ask2=0;clr.classList.remove('ask');clr.title='Clear'},3000);return}Object.keys(a).forEach(k=>delete a[k]);els.forEach(i=>{if(i.e)i.e.value='';if(i.nt)i.nt.value=''});ask2=0;clr.classList.remove('ask');clr.title='Clear';ref()};
 {const z=x=>String(x).padStart(2,'0');
 const stamp=()=>{const d=new Date();return z(d.getMonth()+1)+'-'+z(d.getDate())+'-'+d.getFullYear()};
