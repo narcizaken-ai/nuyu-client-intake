@@ -553,7 +553,7 @@ P('p1','Has this client already completed a coach onboarding or kick-off call? (
 P('p2','Record details pulled from the booking and sales record?',YN),
 P('p3','Medication and supplement list received from the client before the call?',YN)]},
 {id:'A',n:'SECTION A',h:'Confirm & frame',it:[
-P('a1','Recording consent: Is it alright to record the call, and is now still a good time?',YN),
+P('a1','RECORDING CONSENT: Is it alright to record the call, and is now still a good time?',YN),
 {t:'w',show:()=>true,q:'Confirm spelling and read back one character at a time; must match the NUYU app account exactly.'},T('a2','Full name'),T('a3','Email address'),T('a4','Date of birth'),
 P('a5','Biological sex',['Female','Male']),T('a6','Height'),T('a7','Current weight'),{t:'w',show:()=>true,q:'Do not assume the timezone from area code, always check with the client.'},T('a9','Best phone number'),T('a8',()=>'Time zone'+(a.tzSrc?' — Suggested from '+a.tzSrc+'. Confirm with the client.':''))]},
 {id:'B',n:'SECTION B',h:'Health & safety',it:[
