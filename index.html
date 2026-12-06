@@ -532,6 +532,10 @@ section .pair>.q>.ql+*{align-self:end}
 #ms:disabled:hover{background:linear-gradient(145deg,rgba(255,176,60,.3),rgba(255,176,60,.1))}
 :root[data-theme="light"] #ms{color:#a85d00;background:linear-gradient(145deg,rgba(255,176,60,.28),rgba(255,176,60,.1));border-color:rgba(214,130,0,.5);box-shadow:none}
 #ms{--gl:rgba(255,176,60,.6)}
+
+/* red-pink note */
+section .warn.rp,.warn.rp{background:rgba(255,92,138,.14)!important;border-color:rgba(255,92,138,.6)!important;color:#ff9db8!important;font-weight:600}
+:root[data-theme="light"] .warn.rp{background:rgba(255,92,138,.14)!important;border-color:rgba(226,48,104,.55)!important;color:#c61f56!important}
 </style></head>
 <body>
 <header><div class="hl"><button type="button" class="lg" id="lg" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/><path d="M3.5 12.5h4l1.6-3 2.4 6 1.8-3h7.2"/></svg></button><div class="ht"><h1>NUYU Health Client Intake V2</h1><div class="c" id="miss" title="Go to missed question" style="cursor:pointer"><span id="cnt">0 of 0 answered</span></div></div></div>
@@ -611,9 +615,10 @@ C('B6','No concerns raised.',()=>a.b27==='No'),
 A('b28','Follow-up in the client\'s own words',{show:()=>a.b27&&a.b27!=='No'}),
 A('b29','Do you have any other conditions that we weren\'t able to cover?',{opt:1})]},
 {id:'C',n:'SECTION C',h:'Medications & supplements',it:[
-{t:'w',show:()=>true,q:'"I need to know what you\'re taking so your coach has the full picture. I won\'t be advising you on any of it."'},
-A('c1','What medications are you on? Record each one and spell it back to confirm.'),
-A('c2','What else do you take? Vitamins, supplements, or anything from the drugstore. Record and spell back.'),
+{t:'w',show:()=>true,q:'"I need to know what you\'re taking so your coach has the full picture."'},
+{t:'w',cls:'rp',show:()=>true,q:'Record each one and spell it back to confirm.'},
+A('c1','What medications are you on?'),
+A('c2','What else do you take? Vitamins, supplements, or anything from the drugstore.'),
 P('c3','Are you taking any weight-loss medication right now? Ask by brand: Ozempic, Wegovy, Mounjaro, Zepbound, or anything similar, from any source.',YN,{sub:'Which one and since when?'})]},
 {id:'D',n:'SECTION D',h:'Physical capacity',it:[
 P('d1','Can you get down onto the floor and back up on your own? (Hesitation is not a yes.)',['Yes','No','Only with help','Not sure']),
@@ -666,7 +671,7 @@ S.forEach((s,k)=>{const sec=document.createElement('section');sec.style.setPrope
 s.it.forEach(i=>{const d=document.createElement('div');i.d=d;i.sec=s;
 if(i.t==='h'){d.className='t';d.textContent=i.q}
 else if(i.t==='c'){d.className='chip';d.textContent='Recorded: '+i.q}
-else if(i.t==='w'){d.className='warn';d.textContent=i.q}
+else if(i.t==='w'){d.className='warn'+(i.cls?' '+i.cls:'');d.textContent=i.q}
 else if(i.t==='x'){d.className='mq';i.mq=d}
 else if(i.t==='k'){d.className='q k';const lb=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.onchange=()=>{a[i.id]=cb.checked?'Yes':undefined;ref()};const sp=document.createElement('span');sp.textContent=i.q;lb.append(cb,sp);d.appendChild(lb);i.cb=cb}
 else{d.className='q';const l=document.createElement('div');l.className='ql';l.innerHTML='<b></b><span></span>';d.appendChild(l);i.l=l;
