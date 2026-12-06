@@ -510,6 +510,13 @@ html.mac input::placeholder,html.mac textarea::placeholder{-webkit-text-stroke:0
 #dl .pdb{display:flex;justify-content:center;gap:12px;margin-top:20px}
 #dl .pdb .btn.g{border:1.5px solid color-mix(in srgb,var(--ac,#00B8F0) 55%,transparent);background:transparent;color:var(--tx)}
 #dl .pdb .btn{margin:0;border-radius:999px;min-width:140px;padding:12px 24px}
+
+/* Paste dialog: vivid fading background */
+#dl{background:radial-gradient(120% 70% at 0% 0%,rgba(0,184,240,.42),transparent 60%),radial-gradient(110% 70% at 100% 100%,rgba(168,85,247,.38),transparent 62%),radial-gradient(90% 60% at 100% 0%,rgba(236,72,153,.22),transparent 60%),linear-gradient(160deg,#0e1a26,#10161c 55%,#16102a)!important;border-color:rgba(0,184,240,.35)!important;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(0,184,240,.18)!important}
+#dl::backdrop{background:radial-gradient(60% 60% at 50% 40%,rgba(0,184,240,.22),rgba(3,6,9,.7));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#dl textarea{background:rgba(255,255,255,.07)}
+:root[data-theme="light"] #dl{background:radial-gradient(120% 70% at 0% 0%,rgba(0,184,240,.35),transparent 60%),radial-gradient(110% 70% at 100% 100%,rgba(168,85,247,.28),transparent 62%),radial-gradient(90% 60% at 100% 0%,rgba(236,72,153,.18),transparent 60%),linear-gradient(160deg,#f2fbff,#fff 55%,#f7f1ff)!important;border-color:rgba(0,184,240,.4)!important;box-shadow:0 30px 80px rgba(20,38,46,.3),0 0 50px rgba(0,184,240,.2)!important}
+:root[data-theme="light"] #dl textarea{background:rgba(255,255,255,.75)}
 </style></head>
 <body>
 <header><div class="hl"><button type="button" class="lg" id="lg" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/><path d="M3.5 12.5h4l1.6-3 2.4 6 1.8-3h7.2"/></svg></button><div class="ht"><h1>NUYU Health Client Intake V2</h1><div class="c" id="miss" title="Go to missed question" style="cursor:pointer"><span id="cnt">0 of 0 answered</span></div></div></div>
