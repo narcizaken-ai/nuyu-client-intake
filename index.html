@@ -67,7 +67,7 @@ input,textarea{background:#0d1114;color:var(--tx);border:1px solid color-mix(in 
 .q.k{border-left:4px solid var(--ac)}
 .q.k label{display:flex;gap:12px;align-items:center;cursor:pointer;font-size:15px}
 .q.k input{width:22px;height:22px;padding:0;accent-color:#2cc6c0;flex:none}
-.n3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.n3{display:grid;grid-template-columns:minmax(0,150px) minmax(0,125px) minmax(0,calc((100% - 20px)/3));gap:10px}
 @media (max-width:480px){.n3{grid-template-columns:1fr}}
 .sum{gap:10px}
 .sum .sc{border:1px solid color-mix(in srgb,var(--ac) 75%,#000);border-radius:12px;background:#0f1418;padding:0;overflow:hidden}
