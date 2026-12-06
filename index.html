@@ -517,6 +517,11 @@ html.mac input::placeholder,html.mac textarea::placeholder{-webkit-text-stroke:0
 #dl textarea{background:rgba(255,255,255,.07)}
 :root[data-theme="light"] #dl{background:radial-gradient(120% 70% at 0% 0%,rgba(0,184,240,.35),transparent 60%),radial-gradient(110% 70% at 100% 100%,rgba(168,85,247,.28),transparent 62%),radial-gradient(90% 60% at 100% 0%,rgba(236,72,153,.18),transparent 60%),linear-gradient(160deg,#f2fbff,#fff 55%,#f7f1ff)!important;border-color:rgba(0,184,240,.4)!important;box-shadow:0 30px 80px rgba(20,38,46,.3),0 0 50px rgba(0,184,240,.2)!important}
 :root[data-theme="light"] #dl textarea{background:rgba(255,255,255,.75)}
+
+/* Section A: paired fields */
+section .pair{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 7px}
+section .pair>.q{margin:10px 7px!important;min-width:0}
+@media (max-width:640px){section .pair{grid-template-columns:1fr;margin:0}section .pair>.q{margin:10px 14px!important}}
 </style></head>
 <body>
 <header><div class="hl"><button type="button" class="lg" id="lg" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/><path d="M3.5 12.5h4l1.6-3 2.4 6 1.8-3h7.2"/></svg></button><div class="ht"><h1>NUYU Health Client Intake V2</h1><div class="c" id="miss" title="Go to missed question" style="cursor:pointer"><span id="cnt">0 of 0 answered</span></div></div></div>
@@ -548,7 +553,7 @@ P('p3','Medication and supplement list received from the client before the call?
 {id:'A',n:'SECTION A',h:'Confirm & frame',it:[
 P('a1','Is it alright to record the call, and is now still a good time?',YN),
 T('a2','Full name (confirm spelling)'),T('a3','Email address (read back one character at a time; must match the NUYU app account exactly)'),T('a4','Date of birth'),
-P('a5','Biological sex',['Female','Male']),T('a6','Height'),T('a7','Current weight'),T('a8',()=>'Time zone (do not assume from area code)'+(a.tzSrc?' — Suggested from '+a.tzSrc+'. Confirm with the client.':'')),T('a9','Best phone number')]},
+P('a5','Biological sex',['Female','Male']),T('a6','Height'),T('a7','Current weight'),T('a9','Best phone number'),T('a8',()=>'Time zone (do not assume from area code)'+(a.tzSrc?' — Suggested from '+a.tzSrc+'. Confirm with the client.':''))]},
 {id:'B',n:'SECTION B',h:'Health & safety',it:[
 H('Heart, breathing and circulation'),
 P('b1','Do you ever get chest pain, pressure or tightness, unusual shortness of breath, dizziness or lightheadedness, whether you are active or just sitting?',YNN),
@@ -647,7 +652,7 @@ const NN=new Set(['p1','p2','p3','a1','a5','g2','i1','i5','b25','b16','b32']);
 const FU={b21:()=>a.b21==='Yes',b22:()=>a.b22==='Yes',d6:()=>a.d6&&a.d6!=='No',b1:()=>a.b1&&a.b1!=='No',b2:()=>a.b2&&a.b2!=='No',b6:()=>a.b6==='Yes',b10:()=>a.b10==='Yes',b11:()=>a.b11&&a.b11!=='No',b17:()=>a.b17&&a.b17!=='No',b20:()=>a.b20&&a.b20!=='No',b27:()=>a.b27&&a.b27!=='No',c3:()=>a.c3==='Yes',e3:()=>a.e3==='Yes'};
 const f=document.getElementById('f'),els=[];
 gh.style.setProperty('--ac',COL[11][0]);gh.style.setProperty('--on',COL[11][1]);
-S.forEach((s,k)=>{const sec=document.createElement('section');sec.style.setProperty('--ac',COL[k][0]);sec.style.setProperty('--on',COL[k][1]);sec.innerHTML='<h2><span class="sn">'+s.n+'</span><span class="sdt">|</span><span>'+s.h.replace(/\b[a-z]/g,m=>m.toUpperCase())+'</span></h2>';f.appendChild(sec);let cur=null;
+S.forEach((s,k)=>{const sec=document.createElement('section');sec.style.setProperty('--ac',COL[k][0]);sec.style.setProperty('--on',COL[k][1]);sec.innerHTML='<h2><span class="sn">'+s.n+'</span><span class="sdt">|</span><span>'+s.h.replace(/\b[a-z]/g,m=>m.toUpperCase())+'</span></h2>';f.appendChild(sec);let cur=null,pr=null;
 s.it.forEach(i=>{const d=document.createElement('div');i.d=d;i.sec=s;
 if(i.t==='h'){d.className='t';d.textContent=i.q}
 else if(i.t==='c'){d.className='chip';d.textContent='Recorded: '+i.q}
@@ -661,7 +666,7 @@ if(ty==='text'){x.oninput=()=>{a[i.id+k]=x.value||undefined;a[i.id]=nx();ref()}}
 else{x.readOnly=true;x.className='pk';x.setAttribute('inputmode','none');x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.click()}};x.onclick=()=>openPick(ty,x,a[i.id+k],v=>{a[i.id+k]=v||undefined;x.value=v?(ty==='date'?fmtD(v):fmtT(v)):'';a[i.id]=nx();ref()})}
 g.appendChild(x);i.ns.push(x)});d.appendChild(g)}
 else{const e=document.createElement('textarea');e.rows=i.id==='z2'?5:(i.t==='a'?3:1);e.className=i.id==='z2'?'t5':'auto'+(i.t==='a'?' big':'');if(i.t!=='a')e.onkeydown=ev=>{if(ev.key==='Enter')ev.preventDefault()};if(i.id==='a4'){e.placeholder='MM/DD/YYYY';e.inputMode='numeric';e.maxLength=10;e.autocomplete='off'}e.oninput=()=>{if(i.id==='a4'&&/^[\d\/]*$/.test(e.value)){const d=e.value.replace(/\D/g,'').slice(0,8);e.value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d}a[i.id]=e.value;ref()};d.appendChild(e);i.e=e}}
-if(s.id==='B'){if(i.t==='h'){cur=document.createElement('div');cur.className='grp';sec.appendChild(cur)}(cur||sec).appendChild(d)}else sec.appendChild(d);els.push(i)})});
+if(s.id==='B'){if(i.t==='h'){cur=document.createElement('div');cur.className='grp';sec.appendChild(cur)}(cur||sec).appendChild(d)}else if(s.id==='A'&&/^a[2-9]$/.test(i.id||'')){if(['a2','a4','a6','a9'].includes(i.id)){pr=document.createElement('div');pr.className='pair';sec.appendChild(pr)}pr.appendChild(d)}else sec.appendChild(d);els.push(i)})});
 
 const vis=i=>!i.show||i.show();
 const done=i=>Array.isArray(a[i.id])?a[i.id].length>0:!!(a[i.id]&&String(a[i.id]).trim());
@@ -777,7 +782,7 @@ if(sc.id==='PRE'||sc.id==='A'){
  else{const short={a1:'Recording Consent:',a2:'Full Name:',a3:'Email Address:',a4:'Date of Birth:',a5:'Biological Sex:',a6:'Height:',a7:'Current Weight:',a8:'Time Zone:',a9:'Phone Number:'};
   const cx=M+12,cw=CW-24,pad=12,gap=8,hw=(cw-gap)/2,LWa=96;const WC=DK;
   const cell=(id,x,rw)=>{const v=id==='a4'?dobFmt(Lg(id)):Lg(id);const aw=rw-2*pad-LWa;return{id,x,rw,v,ls:wrap(short[id],10,'normal',LWa-6),as:wrap(v||'--',10,'normal',aw)}};
-  const rowsA=[[cell('a1',cx,cw)],[cell('a2',cx,hw),cell('a3',cx+hw+gap,hw)],[cell('a4',cx,hw),cell('a5',cx+hw+gap,hw)],[cell('a6',cx,hw),cell('a7',cx+hw+gap,hw)],[cell('a8',cx,hw),cell('a9',cx+hw+gap,hw)]];
+  const rowsA=[[cell('a1',cx,cw)],[cell('a2',cx,hw),cell('a3',cx+hw+gap,hw)],[cell('a4',cx,hw),cell('a5',cx+hw+gap,hw)],[cell('a6',cx,hw),cell('a7',cx+hw+gap,hw)],[cell('a9',cx,hw),cell('a8',cx+hw+gap,hw)]];
   rowsA.forEach(r=>{const h=Math.max(...r.map(c=>Math.max(c.ls.length,c.as.length)))*13.5+14;need(h+4);const yy=y;
    r.forEach(c=>{add(()=>{fc(mx(hex,.22));dc(mx(hex,.85));doc.setLineWidth(.8);doc.roundedRect(c.x,yy,c.rw,h,Math.min(h/2,22),Math.min(h/2,22),'FD')});
     c.ls.forEach((t,m)=>put(t,c.x+pad,yy+7+m*13.5+9.5,10,'normal',WC));c.as.forEach((t,m)=>put(t,c.x+pad+LWa,yy+7+m*13.5+9.5,10,'normal',c.v?WC:[140,155,165]))});y+=h+4})}
