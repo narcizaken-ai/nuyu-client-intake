@@ -554,8 +554,9 @@ P('p2','Record details pulled from the booking and sales record?',YN),
 P('p3','Medication and supplement list received from the client before the call?',YN)]},
 {id:'A',n:'SECTION A',h:'Confirm & frame',it:[
 P('a1','RECORDING CONSENT: Is it alright to record the call, and is now still a good time?',YN),
-{t:'w',show:()=>true,q:'Confirm spelling and read back one character at a time; must match the NUYU app account exactly.'},T('a2','Full name'),T('a3','Email address'),T('a4','Date of birth'),
-P('a5','Biological sex',['Female','Male']),T('a6','Height'),T('a7','Current weight'),{t:'w',show:()=>true,q:'Do not assume the timezone from area code, always check with the client.'},T('a9','Best phone number'),T('a8','Time zone')]},
+{t:'w',show:()=>true,q:'Confirm spelling and read back one character at a time; must match the NUYU app account exactly.'},T('a2','Full name'),T('a3','Email address'),
+{t:'w',show:()=>true,q:'Do not assume the timezone from area code, always check with the client.'},T('a9','Best phone number'),T('a8','Time zone'),
+T('a4','Date of birth'),P('a5','Biological sex',['Female','Male']),T('a6','Height'),T('a7','Current weight')]},
 {id:'B',n:'SECTION B',h:'Health & safety',it:[
 H('Heart, breathing and circulation'),
 P('b1','Do you ever get chest pain, pressure or tightness, unusual shortness of breath, dizziness or lightheadedness, whether you are active or just sitting?',YNN),
@@ -668,7 +669,7 @@ if(ty==='text'){x.oninput=()=>{a[i.id+k]=x.value||undefined;a[i.id]=nx();ref()}}
 else{x.readOnly=true;x.className='pk';x.setAttribute('inputmode','none');x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.click()}};x.onclick=()=>openPick(ty,x,a[i.id+k],v=>{a[i.id+k]=v||undefined;x.value=v?(ty==='date'?fmtD(v):fmtT(v)):'';a[i.id]=nx();ref()})}
 g.appendChild(x);i.ns.push(x)});d.appendChild(g)}
 else{const e=document.createElement('textarea');e.rows=i.id==='z2'?5:(i.t==='a'?3:1);e.className=i.id==='z2'?'t5':'auto'+(i.t==='a'?' big':'');if(i.t!=='a')e.onkeydown=ev=>{if(ev.key==='Enter')ev.preventDefault()};if(i.id==='a4'){e.placeholder='MM/DD/YYYY';e.inputMode='numeric';e.maxLength=10;e.autocomplete='off'}e.oninput=()=>{if(i.id==='a4'&&/^[\d\/]*$/.test(e.value)){const d=e.value.replace(/\D/g,'').slice(0,8);e.value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d}a[i.id]=e.value;ref()};d.appendChild(e);i.e=e}}
-if(s.id==='B'){if(i.t==='h'){cur=document.createElement('div');cur.className='grp';sec.appendChild(cur)}(cur||sec).appendChild(d)}else if(s.id==='A'&&/^a[2-9]$/.test(i.id||'')){if(['a2','a4','a6','a9'].includes(i.id)){pr=document.createElement('div');pr.className='pair';sec.appendChild(pr)}pr.appendChild(d)}else sec.appendChild(d);els.push(i)})});
+if(s.id==='B'){if(i.t==='h'){cur=document.createElement('div');cur.className='grp';sec.appendChild(cur)}(cur||sec).appendChild(d)}else if(s.id==='A'&&/^a[2-9]$/.test(i.id||'')){if(['a2','a9','a4','a6'].includes(i.id)){pr=document.createElement('div');pr.className='pair';sec.appendChild(pr)}pr.appendChild(d)}else sec.appendChild(d);els.push(i)})});
 
 const vis=i=>!i.show||i.show();
 const done=i=>Array.isArray(a[i.id])?a[i.id].length>0:!!(a[i.id]&&String(a[i.id]).trim());
@@ -785,7 +786,7 @@ if(sc.id==='PRE'||sc.id==='A'){
  else{const short={a1:'Recording Consent:',a2:'Full Name:',a3:'Email Address:',a4:'Date of Birth:',a5:'Biological Sex:',a6:'Height:',a7:'Current Weight:',a8:'Time Zone:',a9:'Phone Number:'};
   const cx=M+12,cw=CW-24,pad=12,gap=8,hw=(cw-gap)/2,LWa=96;const WC=DK;
   const cell=(id,x,rw)=>{const v=id==='a4'?dobFmt(Lg(id)):Lg(id);const aw=rw-2*pad-LWa;return{id,x,rw,v,ls:wrap(short[id],10,'normal',LWa-6),as:wrap(v||'--',10,'normal',aw)}};
-  const rowsA=[[cell('a1',cx,cw)],[cell('a2',cx,hw),cell('a3',cx+hw+gap,hw)],[cell('a4',cx,hw),cell('a5',cx+hw+gap,hw)],[cell('a6',cx,hw),cell('a7',cx+hw+gap,hw)],[cell('a9',cx,hw),cell('a8',cx+hw+gap,hw)]];
+  const rowsA=[[cell('a1',cx,cw)],[cell('a2',cx,hw),cell('a3',cx+hw+gap,hw)],[cell('a9',cx,hw),cell('a8',cx+hw+gap,hw)],[cell('a4',cx,hw),cell('a5',cx+hw+gap,hw)],[cell('a6',cx,hw),cell('a7',cx+hw+gap,hw)]];
   rowsA.forEach(r=>{const h=Math.max(...r.map(c=>Math.max(c.ls.length,c.as.length)))*13.5+14;need(h+4);const yy=y;
    r.forEach(c=>{add(()=>{fc(mx(hex,.22));dc(mx(hex,.85));doc.setLineWidth(.8);doc.roundedRect(c.x,yy,c.rw,h,Math.min(h/2,22),Math.min(h/2,22),'FD')});
     c.ls.forEach((t,m)=>put(t,c.x+pad,yy+7+m*13.5+9.5,10,'normal',WC));c.as.forEach((t,m)=>put(t,c.x+pad+LWa,yy+7+m*13.5+9.5,10,'normal',c.v?WC:[140,155,165]))});y+=h+4})}
