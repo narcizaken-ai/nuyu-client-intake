@@ -668,7 +668,7 @@ const done=i=>Array.isArray(a[i.id])?a[i.id].length>0:!!(a[i.id]&&String(a[i.id]
 const fit=t=>{t.style.height='auto';if(t.offsetParent!==null&&t.scrollHeight)t.style.height=(t.scrollHeight+(t.offsetHeight-t.clientHeight))+'px'};
 addEventListener('resize',()=>document.querySelectorAll('textarea.auto').forEach(fit));
 let lastTz='';
-function syncTz(){const it=els.find(x=>x.id==='i6');if(!it||!it.ns)return;const cur=a.a8||'';if(cur===lastTz)return;const old=lastTz;lastTz=cur;const z=it.ns[2];if(!z.value||z.value===old){z.value=cur;a.i6z=cur||undefined;const D=a.i6d,T2=a.i6t;if(D&&T2&&cur){const q=D.split('-');let[h,mi]=T2.split(':');const ap=h>=12?'PM':'AM';h=h%12||12;a.i6=q[1]+'/'+q[2]+'/'+q[0]+' '+String(h).padStart(2,'0')+':'+mi+' '+ap+' '+cur}else a.i6=undefined}}
+function syncTz(){const it=els.find(x=>x.id==='i6');if(!it||!it.ns)return;const cur=(a.a8||'').replace(/,\s*(United States|Canada)$/,'');if(cur===lastTz)return;const old=lastTz;lastTz=cur;const z=it.ns[2];if(!z.value||z.value===old){z.value=cur;a.i6z=cur||undefined;const D=a.i6d,T2=a.i6t;if(D&&T2&&cur){const q=D.split('-');let[h,mi]=T2.split(':');const ap=h>=12?'PM':'AM';h=h%12||12;a.i6=q[1]+'/'+q[2]+'/'+q[0]+' '+String(h).padStart(2,'0')+':'+mi+' '+ap+' '+cur}else a.i6=undefined}}
 function ref(){syncTz();let tot=0,ok=0;
 S.forEach(s=>{let n=0;s.it.forEach(i=>{const v=vis(i);i.d.classList.toggle('hide',!v);if(v&&i.t==='k'){tot++;if(a[i.id])ok++;i.d.classList.remove('miss');i.cb.checked=!!a[i.id]}if(!v||!i.l)return;n++;
 i.l.firstChild.textContent=i.nonum?'':n+'.';i.l.lastChild.textContent=typeof i.q==='function'?i.q():i.q;i.d.classList.remove('miss');
@@ -725,7 +725,7 @@ let nm=pick(/name/);if(!nm)nm=t.split('\n').map(l=>l.trim()).find(l=>/^[A-Za-z][
 set('a2',nameFmt(nm));set('a3',em||pick(/e-?mail/));set('a4',dob);set('a9',ph);
 const sx=pick(/sex|gender/);if(sx)a.a5=/^m/i.test(sx)?'Male':/^f/i.test(sx)?'Female':a.a5;
 set('a6',pick(/height/));set('a7',pick(/weight/));
-let tz=pick(/time ?zone|tz/);if(tz)delete a.tzSrc;else{const f=tzFind(r,ph);if(f){tz=ZN[f.z];a.tzSrc=f.s}}
+let tz=pick(/time ?zone|tz/);if(tz)delete a.tzSrc;else{const f=tzFind(r,ph);if(f){tz=ZN[f.z];a.tzSrc=f.s;const sm=f.s.match(/\(([A-Z]{2})\)/),CP='AB BC MB NB NL NS NT NU ON PE QC SK YT',CA=' 204 226 236 249 250 257 263 289 306 343 354 365 367 368 382 403 416 418 428 431 437 438 450 468 474 506 514 519 548 579 581 584 587 604 613 639 647 672 683 705 709 742 753 778 780 782 807 819 825 867 873 879 902 905 942 ',ca=sm?CP.split(' ').includes(sm[1]):CA.includes(' '+ph.slice(1,4)+' ');tz+=', '+(ca?'Canada':'United States')}}
 set('a8',tz);dl.close();ref()};
 let ask2=0;clr.onclick=()=>{if(!ask2){ask2=1;clr.classList.add('ask');clr.title='Tap again to clear all';setTimeout(()=>{ask2=0;clr.classList.remove('ask');clr.title='Clear'},3000);return}Object.keys(a).forEach(k=>delete a[k]);els.forEach(i=>{if(i.e)i.e.value='';if(i.nt)i.nt.value=''});ask2=0;clr.classList.remove('ask');clr.title='Clear';ref()};
 {const z=x=>String(x).padStart(2,'0');
