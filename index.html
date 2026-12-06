@@ -555,7 +555,7 @@ P('p3','Medication and supplement list received from the client before the call?
 {id:'A',n:'SECTION A',h:'Confirm & frame',it:[
 P('a1','RECORDING CONSENT: Is it alright to record the call, and is now still a good time?',YN),
 {t:'w',show:()=>true,q:'Confirm spelling and read back one character at a time; must match the NUYU app account exactly.'},T('a2','Full name'),T('a3','Email address'),T('a4','Date of birth'),
-P('a5','Biological sex',['Female','Male']),T('a6','Height'),T('a7','Current weight'),{t:'w',show:()=>true,q:'Do not assume the timezone from area code, always check with the client.'},T('a9','Best phone number'),T('a8',()=>'Time zone'+(a.tzSrc?' — Suggested from '+a.tzSrc+'. Confirm with the client.':''))]},
+P('a5','Biological sex',['Female','Male']),T('a6','Height'),T('a7','Current weight'),{t:'w',show:()=>true,q:'Do not assume the timezone from area code, always check with the client.'},T('a9','Best phone number'),T('a8','Time zone')]},
 {id:'B',n:'SECTION B',h:'Health & safety',it:[
 H('Heart, breathing and circulation'),
 P('b1','Do you ever get chest pain, pressure or tightness, unusual shortness of breath, dizziness or lightheadedness, whether you are active or just sitting?',YNN),
