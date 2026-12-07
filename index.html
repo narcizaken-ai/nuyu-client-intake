@@ -559,11 +559,6 @@ const cooks=()=>a.f3==='Me'||a.f3==='Shared';
 const P=(id,q,o,x={})=>({id,q,t:'p',o,...x}),T=(id,q,x={})=>({id,q,t:'i',...x}),A=(id,q,x={})=>({id,q,t:'a',...x}),M=(id,q,o,x={})=>({id,q,t:'m',o,...x});
 const K=(id,q)=>({id,q,t:'k'}),N=(id,q)=>({id,q,t:'n'}),H=(s)=>({t:'h',q:s}),C=(k,txt,show)=>({t:'c',id:k,q:txt,show});
 const S=[
-{id:'PRE',n:'BEFORE THE CALL',h:'Pre-call gate',it:[
-P('p1','Has this client already completed a coach onboarding or kick-off call? (Check GoHighLevel conversations and the coach\'s AI transcript.)',YN),
-{t:'w',show:()=>a.p1==='Yes',q:'Same ground already covered: do not run the intake. Cancel it, tell the client to disregard the reminders, and note why on the record.'},
-P('p2','Record details pulled from the booking and sales record?',YN),
-P('p3','Medication and supplement list received from the client before the call?',YN)]},
 {id:'A',n:'SECTION A',h:'Confirm & frame',it:[
 P('a1','RECORDING CONSENT: Is it alright to record the call, and is now still a good time?',YN),
 {t:'w',show:()=>true,q:'Confirm spelling and read back one character at a time; must match the NUYU app account exactly.'},T('a2','Full name'),T('a3','Email address'),
@@ -661,7 +656,7 @@ T('i2','Anything they should raise with their doctor (leave blank if nothing)',{
 {id:'Z',n:'POST-CALL',h:'Record entry',it:[
 A('z2','Call Transcript (paste transcription here)',{opt:1,nonum:1})]}];
 
-const COL=[['#1fa35a','#fff'],['#0fa89e','#fff'],['#2b82ff','#fff'],['#a352e8','#fff'],['#f2434f','#fff'],['#f47b1c','#fff'],['#e3a900','#fff'],['#7dbb2a','#fff'],['#1fa35a','#fff'],['#2b82ff','#fff'],['#a352e8','#fff'],['#f2434f','#fff']];
+const COL=[['#1fa35a','#fff'],['#2b82ff','#fff'],['#a352e8','#fff'],['#f2434f','#fff'],['#f47b1c','#fff'],['#e3a900','#fff'],['#7dbb2a','#fff'],['#1fa35a','#fff'],['#2b82ff','#fff'],['#a352e8','#fff'],['#f2434f','#fff'],['#f2434f','#fff']];
 const NN=new Set(['p1','p2','p3','a1','a5','g2','i1','i5','b25','b16','b32']);
 const FU={b21:()=>a.b21==='Yes',b22:()=>a.b22==='Yes',d6:()=>a.d6&&a.d6!=='No',b1:()=>a.b1&&a.b1!=='No',b2:()=>a.b2&&a.b2!=='No',b6:()=>a.b6==='Yes',b10:()=>a.b10==='Yes',b11:()=>a.b11&&a.b11!=='No',b17:()=>a.b17&&a.b17!=='No',b20:()=>a.b20&&a.b20!=='No',b27:()=>a.b27&&a.b27!=='No',c3:()=>a.c3==='Yes',e3:()=>a.e3==='Yes'};
 const f=document.getElementById('f'),els=[];
