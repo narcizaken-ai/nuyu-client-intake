@@ -697,7 +697,7 @@ const rows=[
 ['Health Conditions',j(a.b20==='No'?'No ongoing medical conditions reported.':j(a.b21==='Yes'&&'Diabetes/prediabetes'+(L('b32')||a.b33==='Yes'?': '+[(a.b32||[]).length?L('b32'):'',a.b33==='Yes'&&'insulin'].filter(Boolean).join(', '):''),a.b22==='Yes'&&'Thyroid condition'+(a.b34?' (well controlled: '+a.b34+')':''),a.b23==='Yes'&&'Cancer treatment',a.b24==='Yes'&&'Kidney disease or problem',a.b26==='Yes'&&'Neurological condition'),open('b1','b2')&&'Heart/circulation: see cardiac flags',a.b13==='Yes'&&'Osteoporosis/osteopenia',a.b14==='Yes'&&'Spine condition',(a.b15==='Yes'||a.b15==='Not sure')&&'Pain: '+(L('b15_n')||a.b15),L('b28')&&'Other: '+L('b28'))],
 ['Medications',L('c1')],['Supplements',L('c2')],
 ['Surgeries (past & upcoming)',a.b10==='No'?'No surgery in the last 3 months or planned in the next 3.':j(a.b10,L('b12'))],
-['GLP-1 Medication',a.c3==='Yes'?'Yes: '+L('c3_n'):a.c3||''],['Doctor Has Seen Med/Supp List',a.c4||''],
+['GLP-1 Medication',a.c3==='Yes'?'Yes: '+L('c3_n'):a.c3||''],
 ['Cardiac / Breathing Flags',closed('b1','b2')?'No cardiac symptoms or history reported.':j('Symptoms: '+L('b1'),'Treated: '+L('b2'),L('b3')&&'Rhythm: '+L('b3'),L('b4')&&'Event: '+L('b4'),L('b5')&&'BP: '+L('b5'),L('b6')&&'Blood thinner: '+L('b6'),L('b7')&&'Swelling/calf/breath: '+L('b7'),L('b8')&&'Clot: '+L('b8'),L('b9'))],
 ['Falls / Balance',a.b17==='No'?'No falls, unsteadiness or fear of falling reported. Mobility aid: '+L('b19'):j(a.b17&&'Falls/unsteady: '+a.b17,L('b18'),'Mobility aid: '+L('b19'))],
 ['Floor Access',L('d1')],
