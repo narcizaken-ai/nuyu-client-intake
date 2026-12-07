@@ -560,7 +560,7 @@ const P=(id,q,o,x={})=>({id,q,t:'p',o,...x}),T=(id,q,x={})=>({id,q,t:'i',...x}),
 const K=(id,q)=>({id,q,t:'k'}),N=(id,q)=>({id,q,t:'n'}),H=(s)=>({t:'h',q:s}),C=(k,txt,show)=>({t:'c',id:k,q:txt,show});
 const S=[
 {id:'A',n:'SECTION A',h:'Confirm & frame',it:[
-P('a1','RECORDING CONSENT: Is it alright to record the call, and is now still a good time?',YN),
+P('a1','RECORDING CONSENT: Just so you know, I record these calls, so I have your details right and nothing gets lost. Is that okay with you?',YN),
 {t:'w',show:()=>true,q:'Confirm spelling and read back one character at a time; must match the NUYU app account exactly.'},T('a2','Full name'),T('a3','Email address'),
 {t:'w',show:()=>true,q:'Do not assume the timezone from area code, always check with the client.'},T('a9','Best phone number'),T('a8','Time zone'),
 T('a4','Date of birth'),P('a5','Biological sex',['Female','Male']),T('a6','Height'),T('a7','Current weight')]},
