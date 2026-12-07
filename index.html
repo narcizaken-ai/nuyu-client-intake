@@ -623,7 +623,7 @@ P('d5','Does heat make you feel noticeably worse?',YNN),
 P('d6','Any pain you\'re dealing with day to day?',YNN),
 T('d7',()=>a.b15_n?'Where is it, and what have you learned to avoid? You mentioned: "'+a.b15_n+'". Confirm.':'Where is it, and what have you learned to avoid?',{show:()=>a.d6&&a.d6!=='No'})]},
 {id:'E',n:'SECTION E',h:'Access & equipment',it:[
-M('e1','What do you have at home you could use?',['Weights','Bands','Treadmill','Bike','Other','Nothing']),
+M('e1','What do you have at home that you could use?',['Weights','Bands','Treadmill','Bike','Other','Nothing']),
 P('e2','Is it set up and usable right now?',YNN,{show:()=>(a.e1||[]).some(x=>x!=='Nothing')}),
 P('e3','Do you have a gym anywhere, including through work?',YN),
 P('e4','Are you comfortable using the equipment there?',YNN,{show:()=>a.e3==='Yes'}),
