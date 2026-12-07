@@ -534,7 +534,7 @@ section .pair>.q>.ql+*{align-self:end}
 #ms{--gl:rgba(255,176,60,.6)}
 
 /* red-pink line inside the note */
-.warn .rp2{display:block;margin-top:0;line-height:1.3;font-weight:600;color:#ff7aa2}
+.warn .rp2{display:inline;font-weight:600;color:#ff7aa2}
 :root[data-theme="light"] .warn .rp2{color:#d11e5a}
 </style></head>
 <body>
@@ -665,7 +665,7 @@ S.forEach((s,k)=>{const sec=document.createElement('section');sec.style.setPrope
 s.it.forEach(i=>{const d=document.createElement('div');i.d=d;i.sec=s;
 if(i.t==='h'){d.className='t';d.textContent=i.q}
 else if(i.t==='c'){d.className='chip';d.textContent='Recorded: '+i.q}
-else if(i.t==='w'){d.className='warn';d.textContent=i.q;if(i.q2){const r2=document.createElement('span');r2.className='rp2';r2.textContent=i.q2;d.appendChild(r2)}}
+else if(i.t==='w'){d.className='warn';d.textContent=i.q;if(i.q2){const r2=document.createElement('span');r2.className='rp2';r2.textContent='('+i.q2+')';d.appendChild(document.createTextNode(' '));d.appendChild(r2)}}
 else if(i.t==='x'){d.className='mq';i.mq=d}
 else if(i.t==='k'){d.className='q k';const lb=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.onchange=()=>{a[i.id]=cb.checked?'Yes':undefined;ref()};const sp=document.createElement('span');sp.textContent=i.q;lb.append(cb,sp);d.appendChild(lb);i.cb=cb}
 else{d.className='q';const l=document.createElement('div');l.className='ql';l.innerHTML='<b></b><span></span>';d.appendChild(l);i.l=l;
