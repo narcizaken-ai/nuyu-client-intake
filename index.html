@@ -613,7 +613,8 @@ A('b29','Do you have any other conditions that we weren\'t able to cover?',{opt:
 {t:'w',show:()=>true,q:'"I need to know what you\'re taking so your coach has the full picture."',q2:'Record each one and spell it back to confirm.'},
 A('c1','What medications are you on?'),
 A('c2','What else do you take? Vitamins, supplements, or anything from the drugstore.'),
-P('c3','Are you taking any weight-loss medication right now? Ask by brand: Ozempic, Wegovy, Mounjaro, Zepbound, or anything similar, from any source.',YN,{sub:'Which one and since when?'})]},
+P('c3','Are you taking any weight-loss medication right now? Ask by brand: Ozempic, Wegovy, Mounjaro, Zepbound, or anything similar, from any source.',YN,{sub:'Which one and since when?'}),
+P('c4','Has your doctor seen your full medication and supplement list?',YNN)]},
 {id:'D',n:'SECTION D',h:'Physical capacity',it:[
 P('d1','Can you get down onto the floor and back up on your own? (Hesitation is not a yes.)',['Yes','No','Only with help','Not sure']),
 P('d2','Can you climb a flight of stairs without stopping to rest?',YNN),
@@ -650,14 +651,13 @@ A('h2','What is your overall goal?')]},
 M('i4','Preferred communication channel (select one or more)',['NUYU app chat','Email','Text','Phone call']),
 K('i5','Confirmed that this channel works'),
 N('i6','Next call: day, time, and time zone'),
-P('i1','Does your doctor know about everything you just told me?',YNN),
 T('i2','Anything they should raise with their doctor (leave blank if nothing)',{opt:1}),
 {t:'w',show:()=>true,q:'Fill this in only when something was flagged in the health section, and say it out loud once.'}]},
 {id:'Z',n:'POST-CALL',h:'Record entry',it:[
 A('z2','Call Transcript (paste transcription here)',{opt:1,nonum:1})]}];
 
 const COL=[['#1fa35a','#fff'],['#2b82ff','#fff'],['#a352e8','#fff'],['#f2434f','#fff'],['#f47b1c','#fff'],['#e3a900','#fff'],['#7dbb2a','#fff'],['#1fa35a','#fff'],['#2b82ff','#fff'],['#a352e8','#fff'],['#f2434f','#fff'],['#f2434f','#fff']];
-const NN=new Set(['p1','p2','p3','a1','a5','g2','i1','i5','b25','b16','b32']);
+const NN=new Set(['p1','p2','p3','a1','a5','g2','i1','i5','b25','b16','b32','c4']);
 const FU={b21:()=>a.b21==='Yes',b22:()=>a.b22==='Yes',d6:()=>a.d6&&a.d6!=='No',b1:()=>a.b1&&a.b1!=='No',b2:()=>a.b2&&a.b2!=='No',b6:()=>a.b6==='Yes',b10:()=>a.b10==='Yes',b11:()=>a.b11&&a.b11!=='No',b17:()=>a.b17&&a.b17!=='No',b20:()=>a.b20&&a.b20!=='No',b27:()=>a.b27&&a.b27!=='No',c3:()=>a.c3==='Yes',e3:()=>a.e3==='Yes'};
 const f=document.getElementById('f'),els=[];
 gh.style.setProperty('--ac',COL[11][0]);gh.style.setProperty('--on',COL[11][1]);
@@ -697,14 +697,14 @@ const rows=[
 ['Health Conditions',j(a.b20==='No'?'No ongoing medical conditions reported.':j(a.b21==='Yes'&&'Diabetes/prediabetes'+(L('b32')||a.b33==='Yes'?': '+[(a.b32||[]).length?L('b32'):'',a.b33==='Yes'&&'insulin'].filter(Boolean).join(', '):''),a.b22==='Yes'&&'Thyroid condition'+(a.b34?' (well controlled: '+a.b34+')':''),a.b23==='Yes'&&'Cancer treatment',a.b24==='Yes'&&'Kidney disease or problem',a.b26==='Yes'&&'Neurological condition'),open('b1','b2')&&'Heart/circulation: see cardiac flags',a.b13==='Yes'&&'Osteoporosis/osteopenia',a.b14==='Yes'&&'Spine condition',(a.b15==='Yes'||a.b15==='Not sure')&&'Pain: '+(L('b15_n')||a.b15),L('b28')&&'Other: '+L('b28'))],
 ['Medications',L('c1')],['Supplements',L('c2')],
 ['Surgeries (past & upcoming)',a.b10==='No'?'No surgery in the last 3 months or planned in the next 3.':j(a.b10,L('b12'))],
-['GLP-1 Medication',a.c3==='Yes'?'Yes: '+L('c3_n'):a.c3||''],
+['GLP-1 Medication',a.c3==='Yes'?'Yes: '+L('c3_n'):a.c3||''],['Doctor Has Seen Med/Supp List',a.c4||''],
 ['Cardiac / Breathing Flags',closed('b1','b2')?'No cardiac symptoms or history reported.':j('Symptoms: '+L('b1'),'Treated: '+L('b2'),L('b3')&&'Rhythm: '+L('b3'),L('b4')&&'Event: '+L('b4'),L('b5')&&'BP: '+L('b5'),L('b6')&&'Blood thinner: '+L('b6'),L('b7')&&'Swelling/calf/breath: '+L('b7'),L('b8')&&'Clot: '+L('b8'),L('b9'))],
 ['Falls / Balance',a.b17==='No'?'No falls, unsteadiness or fear of falling reported. Mobility aid: '+L('b19'):j(a.b17&&'Falls/unsteady: '+a.b17,L('b18'),'Mobility aid: '+L('b19'))],
 ['Floor Access',L('d1')],
 ['Equipment Access',j(L('e1')&&'Home: '+L('e1'),L('e2')&&'Usable: '+L('e2'),a.e3&&'Gym: '+a.e3+(a.e4?' (comfortable: '+a.e4+')':''),a.e5&&'Safe walk: '+a.e5,a.e6&&rgd('e6',a.e6),a.e7&&a.e6!=='0'&&rgd('e7',a.e7))],
 ['Cooking Situation',j(L('f1')&&'Food: '+L('f1')+(a.f1_n?' ('+a.f1_n+')':''),L('f2')&&'Chewing/swallowing: '+L('f2'),L('f3')&&'Cooks: '+L('f3'),cooks()&&L('f4')&&'Time: '+L('f4'),cooks()&&L('f5')&&'For others: '+L('f5'),cooks()&&L('f6'),a.f3==='Someone else'&&L('f7'))],
 ['Goals',j(L('h1'),L('h2'))],
-['Doctor Follow-ups Given',j(L('i2'),L('i1')&&'Doctor knows everything discussed: '+L('i1'))],
+['Doctor Follow-ups Given',j(L('i2'))],
 ['Question Notes',Object.keys(a).filter(k=>k.endsWith('_n')&&a[k]&&!(els.find(x=>x.id===k.slice(0,-2))||{}).sub).map(k=>{const i=els.find(x=>x.id===k.slice(0,-2));const q=i?(typeof i.q==='function'?i.q():i.q):k;return q.slice(0,60)+': '+a[k]}).join('\n')]];
 document.getElementById('sum').innerHTML=rows.map((r,n)=>'<div class="sc"><b>'+r[0]+'</b><div class="sr"><span'+(r[0]==='Call Transcript'?' class="tr"':'')+'>'+(r[1]?r[1].replace(/[&<]/g,c=>c=='&'?'&amp;':'&lt;'):'--')+'</span><button type="button" class="cb" data-n="'+n+'" title="Copy" aria-label="Copy '+r[0]+'">'+CI+'</button></div></div>').join('');window._rows=rows}
 
