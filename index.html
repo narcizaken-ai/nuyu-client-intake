@@ -567,7 +567,7 @@ T('a4','Date of birth'),P('a5','Biological sex',['Female','Male']),T('a6','Heigh
 {id:'B',n:'SECTION B',h:'Health & safety',it:[
 H('Heart, breathing and circulation'),
 P('b1','Do you ever get chest pain, pressure or tightness, unusual shortness of breath, dizziness or lightheadedness, whether you are active or just sitting?',YNN),
-P('b2','Has a doctor ever treated you anything related to your heart, blood pressure, or circulation, including a blood thinner?',YNN),
+P('b2','Has a doctor ever treated you for anything related to your heart, blood pressure, or circulation, including a blood thinner?',YNN),
 C('B1','No cardiac symptoms or history reported.',()=>closed('b1','b2')),
 P('b3','Any heart flutters, racing, or a rhythm problem not managed by a doctor?',YNN,{show:()=>open('b1','b2')}),
 P('b4','Any heart event, procedure or hospital stay in the last six months?',YNN,{show:()=>open('b1','b2')}),
