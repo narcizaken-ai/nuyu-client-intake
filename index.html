@@ -705,8 +705,7 @@ const rows=[
 ['Equipment Access',j(L('e1')&&'Home: '+L('e1'),L('e2')&&'Usable: '+L('e2'),a.e3&&'Gym: '+a.e3+(a.e4?' (comfortable: '+a.e4+')':''),a.e5&&'Safe walk: '+a.e5,a.e6&&rgd('e6',a.e6),a.e7&&a.e6!=='0'&&rgd('e7',a.e7))],
 ['Cooking Situation',j(L('f1')&&'Food: '+L('f1')+(a.f1_n?' ('+a.f1_n+')':''),L('f2')&&'Chewing/swallowing: '+L('f2'),L('f3')&&'Cooks: '+L('f3'),cooks()&&L('f4')&&'Time: '+L('f4'),cooks()&&L('f5')&&'For others: '+L('f5'),cooks()&&L('f6'),a.f3==='Someone else'&&L('f7'))],
 ['Goals',j(L('h1'),L('h2'))],
-['Doctor Follow-ups Given',j(L('i2'))],
-['Question Notes',Object.keys(a).filter(k=>k.endsWith('_n')&&a[k]&&!(els.find(x=>x.id===k.slice(0,-2))||{}).sub).map(k=>{const i=els.find(x=>x.id===k.slice(0,-2));const q=i?(typeof i.q==='function'?i.q():i.q):k;return q.slice(0,60)+': '+a[k]}).join('\n')]];
+['Doctor Follow-ups Given',j(L('i2'))]];
 document.getElementById('sum').innerHTML=rows.map((r,n)=>'<div class="sc"><b>'+r[0]+'</b><div class="sr"><span'+(r[0]==='Call Transcript'?' class="tr"':'')+'>'+(r[1]?r[1].replace(/[&<]/g,c=>c=='&'?'&amp;':'&lt;'):'--')+'</span><button type="button" class="cb" data-n="'+n+'" title="Copy" aria-label="Copy '+r[0]+'">'+CI+'</button></div></div>').join('');window._rows=rows}
 
 ms.onclick=()=>miss.onclick();miss.onclick=()=>{const i=els.find(i=>(i.l||i.t==='k')&&vis(i)&&!i.opt&&!done(i));if(i){i.d.classList.add('miss');i.d.scrollIntoView({behavior:'smooth',block:'center'})}};
