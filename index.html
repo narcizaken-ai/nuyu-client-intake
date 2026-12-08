@@ -618,7 +618,7 @@ A('b29','Do you have any other conditions that we weren\'t able to cover?',{opt:
 A('c1','What medications are you on?'),
 A('c2','What else do you take? Vitamins, supplements, or anything from the drugstore.'),
 P('c3','Are you taking any weight-loss medication right now? Ask by brand: Ozempic, Wegovy, Mounjaro, Zepbound, or anything similar, from any source.',YN,{sub:'Which one and since when?'}),
-P('c4','Has your doctor seen your full medication and supplement list?',YNN)]},
+P('c4','Has your doctor seen your full medication and supplement list?',YNN,{sub:'Notes (optional)',subAny:3})]},
 {id:'D',n:'SECTION D',h:'Physical capacity',it:[
 P('d1','Can you get down onto the floor and back up on your own? (Hesitation is not a yes.)',['Yes','No','Only with help','Not sure']),
 P('d2','Can you climb a flight of stairs without stopping to rest?',YNN),
@@ -661,7 +661,7 @@ T('i2','Anything they should raise with their doctor (leave blank if nothing)',{
 A('z2','Call Transcript (paste transcription here)',{opt:1,nonum:1})]}];
 
 const COL=[['#1fa35a','#fff'],['#2b82ff','#fff'],['#a352e8','#fff'],['#f2434f','#fff'],['#f47b1c','#fff'],['#e3a900','#fff'],['#7dbb2a','#fff'],['#1fa35a','#fff'],['#2b82ff','#fff'],['#a352e8','#fff'],['#f2434f','#fff'],['#f2434f','#fff']];
-const NN=new Set(['p1','p2','p3','a1','a5','g2','i1','i5','b25','b16','b32','c4']);
+const NN=new Set(['p1','p2','p3','a1','a5','g2','i1','i5','b25','b16','b32']);
 const FU={b21:()=>a.b21==='Yes',b22:()=>a.b22==='Yes',d6:()=>a.d6&&a.d6!=='No',b1:()=>a.b1&&a.b1!=='No',b2:()=>a.b2&&a.b2!=='No',b6:()=>a.b6==='Yes',b10:()=>a.b10==='Yes',b11:()=>a.b11&&a.b11!=='No',b17:()=>a.b17&&a.b17!=='No',b20:()=>a.b20&&a.b20!=='No',b27:()=>a.b27&&a.b27!=='No',c3:()=>a.c3==='Yes',e3:()=>a.e3==='Yes'};
 const f=document.getElementById('f'),els=[];
 gh.style.setProperty('--ac',COL[11][0]);gh.style.setProperty('--on',COL[11][1]);
@@ -691,7 +691,7 @@ function ref(){syncTz();let tot=0,ok=0;
 S.forEach(s=>{let n=0;s.it.forEach(i=>{const v=vis(i);i.d.classList.toggle('hide',!v);if(v&&i.t==='k'){tot++;if(a[i.id])ok++;i.d.classList.remove('miss');i.cb.checked=!!a[i.id]}if(!v||!i.l)return;n++;
 i.l.firstChild.textContent=i.nonum?'':n+'.';i.l.lastChild.textContent=typeof i.q==='function'?i.q():i.q;i.d.classList.remove('miss');
 if(!i.opt){tot++;if(done(i))ok++}
-if(i.rv)i.rv.textContent=a[i.id]?'Answer: '+rgd(i.id,a[i.id]):'';if(i.w)[...i.w.children].forEach(b=>b.classList.toggle('on',i.rg?(a[i.id]?String(a[i.id]).split('-'):[]).includes(b.textContent):i.t==='p'?a[i.id]===b.textContent:(a[i.id]||[]).includes(b.textContent)));if(i.nt){let has=Array.isArray(a[i.id])?a[i.id].length>0:a[i.id]!==undefined;if(i.nn0&&a[i.id]==='No')has=false;const showN=i.sub?(i.subAny?(i.subAny===2?a[i.id]!==undefined:(a[i.id]&&a[i.id]!=='No')):a[i.id]==='Yes'):has&&!(FU[i.id]&&FU[i.id]());i.nt.classList.toggle('hide',!showN);if(!showN){delete a[i.id+'_n'];i.nt.value=''}}if(i.ns)['d','t','z'].forEach((k,j)=>{if(a[i.id+k]===undefined&&i.ns[j].value)i.ns[j].value=''});})});
+if(i.rv)i.rv.textContent=a[i.id]?'Answer: '+rgd(i.id,a[i.id]):'';if(i.w)[...i.w.children].forEach(b=>b.classList.toggle('on',i.rg?(a[i.id]?String(a[i.id]).split('-'):[]).includes(b.textContent):i.t==='p'?a[i.id]===b.textContent:(a[i.id]||[]).includes(b.textContent)));if(i.nt){let has=Array.isArray(a[i.id])?a[i.id].length>0:a[i.id]!==undefined;if(i.nn0&&a[i.id]==='No')has=false;const showN=i.sub?(i.subAny?(i.subAny===2?a[i.id]!==undefined:i.subAny===3?(a[i.id]&&a[i.id]!=='Yes'):(a[i.id]&&a[i.id]!=='No')):a[i.id]==='Yes'):has&&!(FU[i.id]&&FU[i.id]());i.nt.classList.toggle('hide',!showN);if(!showN){delete a[i.id+'_n'];i.nt.value=''}}if(i.ns)['d','t','z'].forEach((k,j)=>{if(a[i.id+k]===undefined&&i.ns[j].value)i.ns[j].value=''});})});
 document.querySelectorAll('textarea.auto').forEach(fit);cnt.textContent=ok+' of '+tot+' answered';{const lf=tot-ok;ms.disabled=lf<=0;msn.textContent=lf>0?'('+lf+')':'';ms.title=lf>0?'Go to the next missed question':'All questions answered'}{const mq=els.find(x=>x.t==='x');if(mq){const lf=tot-ok;if(lf>0){mq.mq.innerHTML=lf+' left to answer. <a href="#" id="gm">Go to missed question</a>';mq.mq.firstChild;const g=mq.mq.querySelector('#gm');g.onclick=e=>{e.preventDefault();miss.onclick()}}else mq.mq.textContent='All questions answered.'}}while(bar.children.length<tot)bar.appendChild(document.createElement('i'));while(bar.children.length>tot)bar.lastChild.remove();[...bar.children].forEach((d,n)=>d.classList.toggle('on',n<ok));sum()}
 const L=id=>Array.isArray(a[id])?a[id].join(', '):(a[id]||'');
 const j=(...p)=>p.filter(Boolean).join('; ');
