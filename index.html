@@ -566,7 +566,7 @@ P('a1','RECORDING CONSENT: Just so you know, I record these calls, so I have you
 T('a4','Date of birth'),P('a5','Biological sex',['Female','Male']),T('a6','Height'),T('a7','Current weight')]},
 {id:'B',n:'SECTION B',h:'Health & safety',it:[
 H('Heart, breathing and circulation'),
-P('b1','Do you ever get chest pain, pressure or tightness, unusual shortness of breath, dizziness or lightheadedness, whether you are active or just sitting?',YNN),
+P('b1','Do you ever get chest pain, pressure or tightness, unusual shortness of breath, dizziness or lightheadedness, whether you are active or just sitting?',YNN,{sub:'Details or notes (optional)',subAny:2}),
 P('b2','Has a doctor ever treated you for anything related to your heart, blood pressure, or circulation, including a blood thinner?',YNN),
 C('B1','No cardiac symptoms or history reported.',()=>closed('b1','b2')),
 P('b3','Any heart flutters, racing, or a rhythm problem not managed by a doctor?',YNN,{show:()=>open('b1','b2')}),
@@ -583,7 +583,7 @@ C('B2','No musculoskeletal history or current pain reported.',()=>closed('b10','
 P('b13','Do you have osteoporosis or osteopenia?',YNN,{show:()=>a.b11&&a.b11!=='No'}),
 P('b35','Any broken bones?',YNN,{show:()=>a.b11&&a.b11!=='No'&&a.b13==='Yes',sub:'Which bone, and when?',subAny:2}),
 P('b14','Anything going on with your spine? Compression fracture, kyphoplasty, fusion, stenosis, or scoliosis?',YNN,{show:()=>a.b11&&a.b11!=='No'}),
-P('b15','Any pain that is new, unexplained, or getting worse?',YNN,{show:()=>a.b11&&a.b11!=='No',sub:'Where, and how long?',subAny:1}),
+P('b15','Any pain that is new, unexplained, or getting worse?',YNN,{show:()=>a.b11&&a.b11!=='No',sub:'Where, and how long? Add any notes.',subAny:2}),
 P('b16','Are you seeing a physical therapist right now?',YNN,{show:()=>a.b11&&a.b11!=='No'}),
 P('b31','Did they say anything about other exercise alongside it?',['Fine to do other exercise','Hold off','They did not say'],{show:()=>a.b11&&a.b11!=='No'&&a.b16==='Yes'}),
 H('Balance and falls'),
