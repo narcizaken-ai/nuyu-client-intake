@@ -624,9 +624,7 @@ P('d1','Can you get down onto the floor and back up on your own? (Hesitation is 
 P('d2','Can you climb a flight of stairs without stopping to rest?',YNN),
 P('d3','How long can you walk comfortably before you need a break? (choose 2 options as a range)',['5','10','15','20','30','45','60+'],{rg:1}),
 P('d4','When you\'re standing and moving around, do you like to have something to hold onto?',['Does not need support','Prefers support','Needs support']),
-P('d5','Does heat make you feel noticeably worse?',YNN),
-P('d6','Any pain you\'re dealing with day to day?',YNN),
-T('d7',()=>a.b15_n?'Where is it, and what have you learned to avoid? You mentioned: "'+a.b15_n+'". Confirm.':'Where is it, and what have you learned to avoid?',{show:()=>a.d6&&a.d6!=='No'})]},
+P('d5','Does heat make you feel noticeably worse?',YNN)]},
 {id:'E',n:'SECTION E',h:'Access & equipment',it:[
 M('e1','What do you have at home that you could use?',['Weights','Bands','Treadmill','Bike','Other','Nothing']),
 P('e2','Is it set up and usable right now?',YNN,{show:()=>(a.e1||[]).some(x=>x!=='Nothing')}),
@@ -662,7 +660,7 @@ A('z2','Call Transcript (paste transcription here)',{opt:1,nonum:1})]}];
 
 const COL=[['#1fa35a','#fff'],['#2b82ff','#fff'],['#a352e8','#fff'],['#f2434f','#fff'],['#f47b1c','#fff'],['#e3a900','#fff'],['#7dbb2a','#fff'],['#1fa35a','#fff'],['#2b82ff','#fff'],['#a352e8','#fff'],['#f2434f','#fff'],['#f2434f','#fff']];
 const NN=new Set(['p1','p2','p3','a1','a5','g2','i1','i5','b25','b16','b32']);
-const FU={b21:()=>a.b21==='Yes',b22:()=>a.b22==='Yes',d6:()=>a.d6&&a.d6!=='No',b1:()=>a.b1&&a.b1!=='No',b2:()=>a.b2&&a.b2!=='No',b6:()=>a.b6==='Yes',b10:()=>a.b10==='Yes',b11:()=>a.b11&&a.b11!=='No',b17:()=>a.b17&&a.b17!=='No',b20:()=>a.b20&&a.b20!=='No',b27:()=>a.b27&&a.b27!=='No',c3:()=>a.c3==='Yes',e3:()=>a.e3==='Yes'};
+const FU={b21:()=>a.b21==='Yes',b22:()=>a.b22==='Yes',b1:()=>a.b1&&a.b1!=='No',b2:()=>a.b2&&a.b2!=='No',b6:()=>a.b6==='Yes',b10:()=>a.b10==='Yes',b11:()=>a.b11&&a.b11!=='No',b17:()=>a.b17&&a.b17!=='No',b20:()=>a.b20&&a.b20!=='No',b27:()=>a.b27&&a.b27!=='No',c3:()=>a.c3==='Yes',e3:()=>a.e3==='Yes'};
 const f=document.getElementById('f'),els=[];
 gh.style.setProperty('--ac',COL[11][0]);gh.style.setProperty('--on',COL[11][1]);
 S.forEach((s,k)=>{const sec=document.createElement('section');sec.style.setProperty('--ac',COL[k][0]);sec.style.setProperty('--on',COL[k][1]);sec.innerHTML='<h2><span class="sn">'+s.n+'</span><span class="sdt">|</span><span>'+s.h.replace(/\b[a-z]/g,m=>m.toUpperCase())+'</span></h2>';f.appendChild(sec);let cur=null,pr=null;
