@@ -688,6 +688,7 @@ addEventListener('resize',()=>document.querySelectorAll('textarea.auto').forEach
 let lastTz='';
 function syncTz(){const it=els.find(x=>x.id==='i6');if(!it||!it.ns)return;const cur=(a.a8||'').replace(/,\s*(United States|Canada)$/,'');if(cur===lastTz)return;const old=lastTz;lastTz=cur;const z=it.ns[2];if(!z.value||z.value===old){z.value=cur;a.i6z=cur||undefined;const D=a.i6d,T2=a.i6t;if(D&&T2&&cur){const q=D.split('-');let[h,mi]=T2.split(':');const ap=h>=12?'PM':'AM';h=h%12||12;a.i6=q[1]+'/'+q[2]+'/'+q[0]+' '+String(h).padStart(2,'0')+':'+mi+' '+ap+' '+cur}else a.i6=undefined}}
 function ref(){syncTz();let tot=0,ok=0;
+for(let pass=0;pass<6;pass++){let ch=0;els.forEach(i=>{if(!i.id||i.t==='w'||i.t==='x'||vis(i))return;['','_n','d','t','z'].forEach(k=>{if(a[i.id+k]!==undefined){delete a[i.id+k];ch=1}});if(i.e&&i.e.value){i.e.value='';ch=1}if(i.nt&&i.nt.value){i.nt.value='';ch=1}});if(!ch)break}
 S.forEach(s=>{let n=0;s.it.forEach(i=>{const v=vis(i);i.d.classList.toggle('hide',!v);if(v&&i.t==='k'){tot++;if(a[i.id])ok++;i.d.classList.remove('miss');i.cb.checked=!!a[i.id]}if(!v||!i.l)return;n++;
 i.l.firstChild.textContent=i.nonum?'':n+'.';i.l.lastChild.textContent=typeof i.q==='function'?i.q():i.q;i.d.classList.remove('miss');
 if(!i.opt){tot++;if(done(i))ok++}
@@ -738,7 +739,7 @@ let dob=pick(/birth|dob/);if(!dob){const m=r.match(/\b(\d{1,2}[\/\-]\d{1,2}[\/\-
 if(dob)r=r.replace(dob,' ');
 const pm=(pick(/phone|mobile|cell|tel/)||r).match(/(?:\+?1[\s.\-]?)?\(?([2-9]\d{2})\)?[\s.\-]?([2-9]\d{2})[\s.\-]?(\d{4})/);
 const ph=pm?'('+pm[1]+') '+pm[2]+'-'+pm[3]:'';
-let nm=pick(/name/);if(!nm)nm=t.split('\n').map(l=>l.trim()).find(l=>/^[A-Za-z][A-Za-z'.\- ]{2,}$/.test(l)&&l.includes(' '))||'';
+let nm=pick(/name/);if(!nm)nm=t.split('\n').map(l=>l.trim()).find(l=>/^[A-Za-z][A-Za-z'.\- ]{2,}$/.test(l)&&l.includes(' ')&&!LB.test(l))||'';
 set('a2',nameFmt(nm));set('a3',em||pick(/e-?mail/));set('a4',dob);set('a9',ph?'+1 '+ph:'');
 const sx=pick(/sex|gender/);if(sx)a.a5=/^m/i.test(sx)?'Male':/^f/i.test(sx)?'Female':a.a5;
 set('a6',pick(/height/));set('a7',pick(/weight/));
